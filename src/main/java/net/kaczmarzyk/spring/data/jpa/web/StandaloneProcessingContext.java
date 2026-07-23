@@ -17,10 +17,8 @@ package net.kaczmarzyk.spring.data.jpa.web;
 
 import net.kaczmarzyk.spring.data.jpa.utils.QueryContext;
 import net.kaczmarzyk.spring.data.jpa.web.annotation.MissingPathVarPolicy;
-
 import java.lang.annotation.Annotation;
 import java.util.Map;
-
 import static java.util.Objects.isNull;
 import static net.kaczmarzyk.spring.data.jpa.web.annotation.MissingPathVarPolicy.EXCEPTION;
 
@@ -29,91 +27,78 @@ import static net.kaczmarzyk.spring.data.jpa.web.annotation.MissingPathVarPolicy
  *
  * @author Jakub Radlica
  * @author Kacper Leśniak (Tratif sp. z o.o.)
- * 
+ *
  * @see net.kaczmarzyk.spring.data.jpa.utils.SpecificationBuilder
  */
 public class StandaloneProcessingContext implements ProcessingContext {
 
-	private Class<?> specInterface;
+    private Class<?> specInterface;
 
-	private Map<String, String[]> fallbackArgumentValues;
-	private Map<String, String> pathVariableArgs;
-	private Map<String, String[]> parameterArgs;
-	private Map<String, String> headerArgs;
-	private Map<String, String[]> bodyParams;
+    private Map<String, String[]> fallbackArgumentValues;
 
-	private QueryContext queryContext;
+    private Map<String, String> pathVariableArgs;
 
-	public StandaloneProcessingContext(Class<?> specInterface,
-									   Map<String, String[]> fallbackArgumentValues,
-									   Map<String, String> pathVariableArgs,
-									   Map<String, String[]> parameterArgs,
-									   Map<String, String> headerArgs,
-									   Map<String, String[]> bodyParams) {
-		this.specInterface = specInterface;
-		this.fallbackArgumentValues = fallbackArgumentValues;
-		this.pathVariableArgs = pathVariableArgs;
-		this.parameterArgs = parameterArgs;
-		this.headerArgs = headerArgs;
-		this.bodyParams = bodyParams;
-		this.queryContext = new DefaultQueryContext();
-	}
+    private Map<String, String[]> parameterArgs;
 
-	@Override
-	public Class<?> getParameterType() {
-		return specInterface;
-	}
+    private Map<String, String> headerArgs;
 
-	/**
-	 * This class supports only specifications defined as interface.
-	 */
-	@Override
-	public Annotation[] getParameterAnnotations() {
-		return new Annotation[]{};
-	}
+    private Map<String, String[]> bodyParams;
 
-	@Override
-	public QueryContext queryContext() {
-		return queryContext;
-	}
+    private QueryContext queryContext;
 
-	@Override
-	public String getRequestHeaderValue(String headerKey) {
-		return headerArgs.containsKey(headerKey) ? headerArgs.get(headerKey) : getFallbackValue(headerKey);
-	}
+    public StandaloneProcessingContext(Class<?> specInterface, Map<String, String[]> fallbackArgumentValues, Map<String, String> pathVariableArgs, Map<String, String[]> parameterArgs, Map<String, String> headerArgs, Map<String, String[]> bodyParams) {
+        this.specInterface = specInterface;
+        this.fallbackArgumentValues = fallbackArgumentValues;
+        this.pathVariableArgs = pathVariableArgs;
+        this.parameterArgs = parameterArgs;
+        this.headerArgs = headerArgs;
+        this.bodyParams = bodyParams;
+        this.queryContext = new DefaultQueryContext();
+    }
 
-	@Override
-	public String[] getParameterValues(String webParamName) {
-		return parameterArgs.containsKey(webParamName) ? parameterArgs.get(webParamName) : getFallbackValues(webParamName);
-	}
+    @Override
+    public Class<?> getParameterType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String getPathVariableValue(String pathVariableName, MissingPathVarPolicy missingPathVarPolicy) {
+    @Override
+    public Annotation[] getParameterAnnotations() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		String pathVariableValue = pathVariableArgs.getOrDefault(
-			pathVariableName,
-			getFallbackValue(pathVariableName));
+    @Override
+    public QueryContext queryContext() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		if (isNull(pathVariableValue) && missingPathVarPolicy == EXCEPTION) {
-			throw new InvalidPathVariableRequestedException(pathVariableName);
-		}
+    @Override
+    public String getRequestHeaderValue(String headerKey) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		return pathVariableValue;
-	}
+    @Override
+    public String[] getParameterValues(String webParamName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String[] getBodyParamValues(String bodyParamName) {
-		return bodyParams.containsKey(bodyParamName) ? bodyParams.get(bodyParamName) : getFallbackValues(bodyParamName);
-	}
+    @Override
+    public String getPathVariableValue(String pathVariableName, MissingPathVarPolicy missingPathVarPolicy) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private String[] getFallbackValues(String argName) {
-		return fallbackArgumentValues.get(argName);
-	}
+    @Override
+    public String[] getBodyParamValues(String bodyParamName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private String getFallbackValue(String argName) {
-		if (!fallbackArgumentValues.containsKey(argName) || fallbackArgumentValues.get(argName).length == 0) {
-			return null;
-		}
-		return fallbackArgumentValues.get(argName)[0];
-	}
+    private String[] getFallbackValues(String argName) {
+        return fallbackArgumentValues.get(argName);
+    }
+
+    private String getFallbackValue(String argName) {
+        if (!fallbackArgumentValues.containsKey(argName) || fallbackArgumentValues.get(argName).length == 0) {
+            return null;
+        }
+        return fallbackArgumentValues.get(argName)[0];
+    }
 }

@@ -19,9 +19,7 @@ import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
-
 import net.kaczmarzyk.spring.data.jpa.utils.QueryContext;
-
 
 /**
  * <p>Filers with "is null" where clause (e.g. {@code where nickName is null}).</p>
@@ -32,15 +30,14 @@ import net.kaczmarzyk.spring.data.jpa.utils.QueryContext;
  */
 public class IsNull<T> extends PathSpecification<T> implements ZeroArgSpecification {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	public IsNull(QueryContext queryContext, String path, String[] args) {
-		super(queryContext, path);
-	}
+    public IsNull(QueryContext queryContext, String path, String[] args) {
+        super(queryContext, path);
+    }
 
-	@Override
-	public Predicate toPredicate(Root<T> root, CriteriaQuery<?> query, CriteriaBuilder cb) {
-		return cb.isNull(path(root));
-	}
-
+    @Override
+    public Predicate toPredicate(Root<T> root, CriteriaQuery<?> query, CriteriaBuilder cb) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -17,27 +17,11 @@ package net.kaczmarzyk.spring.data.jpa.utils;
 
 public abstract class JoinPathUtils {
 
-	public static boolean pathToJoinContainsAlias(String pathToJoinOn) {
-		return pathToJoinOn.contains(".");
-	}
+    public static boolean pathToJoinContainsAlias(String pathToJoinOn) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static String[] pathToJoinSplittedByDot(String pathToFetch) {
-		String[] pathSplittedByDot = pathToFetch.split("\\.");
-
-		if (pathSplittedByDot.length != 2) {
-			throw new IllegalArgumentException(
-					"Expected path to join with single alias in the pattern: 'alias.attribute' (without an apostrophe) where: " +
-							"alias is a alias of another join (of which annotation should be before annotation of actual join)," +
-							"attribute - name of the attribute for the target of the join."
-			);
-		}
-
-		if(pathSplittedByDot[0].isEmpty()) {
-			throw new IllegalArgumentException("Expected path to join with single alias in the pattern: 'alias.attribute'. An alias has to be not empty value!");
-		}
-
-		return pathSplittedByDot;
-	}
-
-
+    public static String[] pathToJoinSplittedByDot(String pathToFetch) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -19,7 +19,6 @@ import net.kaczmarzyk.spring.data.jpa.domain.Disjunction;
 import net.kaczmarzyk.spring.data.jpa.web.annotation.Or;
 import net.kaczmarzyk.spring.data.jpa.web.annotation.Spec;
 import org.springframework.data.jpa.domain.Specification;
-
 import java.lang.annotation.Annotation;
 import java.util.ArrayList;
 import java.util.List;
@@ -30,26 +29,17 @@ import java.util.List;
 class OrSpecificationResolver implements SpecificationResolver<Or> {
 
     private SimpleSpecificationResolver specResolver;
-    
+
     public OrSpecificationResolver(SimpleSpecificationResolver simpleSpecificationResolver) {
         this.specResolver = simpleSpecificationResolver;
     }
-    
+
     @Override
     public Class<? extends Annotation> getSupportedSpecificationDefinition() {
-        return Or.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Specification<Object> buildSpecification(ProcessingContext context, Or def) {
-        List<Specification<Object>> innerSpecs = new ArrayList<Specification<Object>>();
-        for (Spec innerDef : def.value()) {
-            Specification<Object> innerSpec = specResolver.buildSpecification(context, innerDef);
-            if (innerSpec != null && !innerSpec.equals(Specification.unrestricted())) {
-                innerSpecs.add(innerSpec);
-            }
-        }
-        
-        return innerSpecs.isEmpty() ? Specification.unrestricted() : new Disjunction<Object>(innerSpecs);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

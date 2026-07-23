@@ -18,79 +18,49 @@ package net.kaczmarzyk.spring.data.jpa.domain;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Objects;
-
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
-
 import org.springframework.data.jpa.domain.Specification;
-
 
 /**
  * Helper for easier joining lists of specs with {@code OR} operator
- * 
+ *
  * @author Tomasz Kaczmarzyk
  */
 public class Disjunction<T> implements Specification<T> {
 
-	private static final long serialVersionUID = 1L;
-	
-	private Collection<Specification<T>> innerSpecs;
-    
-    
+    private static final long serialVersionUID = 1L;
+
+    private Collection<Specification<T>> innerSpecs;
+
     @SafeVarargs
     public Disjunction(Specification<T>... specs) {
         this(Arrays.asList(specs));
     }
-    
+
     public Disjunction(Collection<Specification<T>> innerSpecs) {
         this.innerSpecs = innerSpecs;
     }
-    
+
     @Override
     public Predicate toPredicate(Root<T> root, CriteriaQuery<?> query, CriteriaBuilder cb) {
-        Specification<T> combinedSpecs = null;
-        for (Specification<T> spec : innerSpecs) {
-            if (spec.equals(Specification.unrestricted())) {
-                continue;
-            }
-            if (combinedSpecs == null) {
-                combinedSpecs = spec;
-            } else {
-                combinedSpecs = combinedSpecs.or(spec);
-            }
-        }
-
-        if (combinedSpecs == null) {
-            combinedSpecs = Specification.unrestricted();
-        }
-
-        return combinedSpecs.toPredicate(root, query, cb);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-	@Override
-	public int hashCode() {
-		return Objects.hash(innerSpecs);
-	}
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean equals(Object obj) {
-		if (this == obj) {
-			return true;
-		}
-		if (obj == null) {
-			return false;
-		}
-		if (getClass() != obj.getClass()) {
-			return false;
-		}
-		Disjunction other = (Disjunction) obj;
-		return Objects.equals(innerSpecs, other.innerSpecs);
-	}
+    @Override
+    public boolean equals(Object obj) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		return "Disjunction [innerSpecs=" + innerSpecs + "]";
-	}
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

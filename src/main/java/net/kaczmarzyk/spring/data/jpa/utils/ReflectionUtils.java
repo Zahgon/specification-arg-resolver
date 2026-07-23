@@ -25,24 +25,8 @@ import java.util.concurrent.Callable;
  */
 public abstract class ReflectionUtils {
 
-    /**
-     * Attempts to execute a series of reflective operations sequentially.
-     * The first operation that completes without a {@link NoSuchMethodException} returns its result.
-     *
-     * @param <T> the type of the result
-     * @param operations the operations to be attempted
-     * @return the result of the first successful operation, or null if all threw {@link NoSuchMethodException}
-     * @throws Exception if any operation throws an exception other than {@link NoSuchMethodException}
-     */
     @SafeVarargs
     public static <T> T tryInstance(Callable<T>... operations) throws Exception {
-        for (Callable<T> operation : operations) {
-            try {
-                return operation.call();
-            } catch (NoSuchMethodException e) {
-                // ignore and try next
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

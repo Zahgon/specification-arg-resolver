@@ -16,7 +16,6 @@
 package net.kaczmarzyk.spring.data.jpa.utils;
 
 import jakarta.persistence.criteria.Root;
-
 import java.util.Objects;
 
 /**
@@ -33,6 +32,7 @@ import java.util.Objects;
 public class Alias {
 
     private String alias;
+
     private Root<?> queryRoot;
 
     public Alias(String alias, Root<?> queryRoot) {
@@ -42,18 +42,15 @@ public class Alias {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Alias alias1 = (Alias) o;
-        return Objects.equals(alias, alias1.alias) && queryRoot == alias1.queryRoot; // identity comparison for Root!
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(alias, queryRoot);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Alias of(String alias, Root<?> queryRoot) {
-        return new Alias(alias, queryRoot);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

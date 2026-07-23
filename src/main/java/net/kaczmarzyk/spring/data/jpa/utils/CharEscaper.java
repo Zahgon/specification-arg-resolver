@@ -28,6 +28,7 @@ public class CharEscaper {
     public static final CharEscaper DISABLED = new CharEscaper(null, Set.of());
 
     private final Character escapeChar;
+
     private final Set<Character> charsToEscape;
 
     public CharEscaper(Character escapeChar, Collection<Character> charsToEscape) {
@@ -35,54 +36,26 @@ public class CharEscaper {
         this.charsToEscape = Set.copyOf(charsToEscape);
     }
 
-    /**
-     * Performs escaping of the provided value using the configured escape character
-     * and characters to be escaped.
-     *
-     * @param value raw value to be escaped
-     * @return escaped value, or null if the input was null
-     */
     public String escape(String value) {
-        if (escapeChar == null || value == null) {
-            return value;
-        }
-
-        StringBuilder sb = new StringBuilder();
-        for (char c : value.toCharArray()) {
-            if (c == escapeChar || charsToEscape.contains(c)) {
-                sb.append(escapeChar);
-            }
-            sb.append(c);
-        }
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Character getEscapeChar() {
-        return escapeChar;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        CharEscaper that = (CharEscaper) o;
-        return Objects.equals(escapeChar, that.escapeChar) && Objects.equals(charsToEscape, that.charsToEscape);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(escapeChar, charsToEscape);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "CharEscaper[" +
-                "escapeChar='" + escapeChar + '\'' +
-                ", charsToEscape=" + charsToEscape +
-                ']';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

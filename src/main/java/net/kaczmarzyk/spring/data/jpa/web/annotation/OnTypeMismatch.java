@@ -19,9 +19,7 @@ import net.kaczmarzyk.spring.data.jpa.domain.EmptyResultOnTypeMismatch;
 import net.kaczmarzyk.spring.data.jpa.domain.IgnoreOnTypeMismatch;
 import net.kaczmarzyk.spring.data.jpa.domain.WithoutTypeConversion;
 import org.springframework.data.jpa.domain.Specification;
-
 import java.util.List;
-
 import static net.kaczmarzyk.spring.data.jpa.utils.Converter.ValuesRejectedException;
 
 /**
@@ -35,59 +33,59 @@ import static net.kaczmarzyk.spring.data.jpa.utils.Converter.ValuesRejectedExcep
 public enum OnTypeMismatch {
 
     EXCEPTION {
+
         @Override
         public <T> Specification<T> wrap(Specification<T> spec) {
-            return spec;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         void doHandleRejectedValues(List<String> rejected) {
-            throw new ValuesRejectedException(rejected, "invalid values present in the HTTP param");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    }, EMPTY_RESULT {
+    }
+    , EMPTY_RESULT {
+
         @Override
         public <T> Specification<T> wrap(Specification<T> spec) {
-            if (spec instanceof WithoutTypeConversion) {
-                return spec;
-            }
-            return new EmptyResultOnTypeMismatch<>(spec);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         void doHandleRejectedValues(List<String> rejected) {
-            // do nothing
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    }, IGNORE {
+    }
+    , IGNORE {
+
         @Override
         public <T> Specification<T> wrap(Specification<T> spec) {
-            if (spec instanceof WithoutTypeConversion) {
-                return spec;
-            }
-            return new IgnoreOnTypeMismatch<>(spec);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         void doHandleRejectedValues(List<String> rejected) {
-            // do nothing
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    }, DEFAULT {
+    }
+    , DEFAULT {
+
         @Override
         public <T> Specification<T> wrap(Specification<T> spec) {
-            return OnTypeMismatch.EMPTY_RESULT.wrap(spec);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         void doHandleRejectedValues(List<String> rejected) {
-            OnTypeMismatch.EMPTY_RESULT.doHandleRejectedValues(rejected);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    };
+    }
+    ;
 
     public abstract <T> Specification<T> wrap(Specification<T> spec);
 
     public void handleRejectedValues(List<String> rejected) {
-        if (rejected != null && !rejected.isEmpty()) {
-            doHandleRejectedValues(rejected);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     abstract void doHandleRejectedValues(List<String> rejected);

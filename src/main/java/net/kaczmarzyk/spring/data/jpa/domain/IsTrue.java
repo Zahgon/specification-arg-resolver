@@ -16,7 +16,6 @@
 package net.kaczmarzyk.spring.data.jpa.domain;
 
 import net.kaczmarzyk.spring.data.jpa.utils.QueryContext;
-
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Predicate;
@@ -41,13 +40,11 @@ public class IsTrue<T> extends PathSpecification<T> implements WithoutTypeConver
 
     @Override
     public Predicate toPredicate(Root<T> root, CriteriaQuery<?> query, CriteriaBuilder criteriaBuilder) {
-        return criteriaBuilder.isTrue(path(root));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "IsTrue[" +
-                "path='" + path + '\'' +
-                ']';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -17,7 +17,6 @@ package net.kaczmarzyk.spring.data.jpa.domain;
 
 import net.kaczmarzyk.spring.data.jpa.utils.Converter;
 import net.kaczmarzyk.spring.data.jpa.utils.QueryContext;
-
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Predicate;
@@ -35,9 +34,10 @@ import java.util.Objects;
  */
 public class NotNull<T> extends PathSpecification<T> {
 
-	private static final long serialVersionUID = 1L;
-	
-	protected String expectedValue;
+    private static final long serialVersionUID = 1L;
+
+    protected String expectedValue;
+
     private Converter converter;
 
     public NotNull(QueryContext queryContext, String path, String[] httpParamValues, Converter converter) {
@@ -51,40 +51,21 @@ public class NotNull<T> extends PathSpecification<T> {
 
     @Override
     public Predicate toPredicate(Root<T> root, CriteriaQuery<?> query, CriteriaBuilder cb) {
-        if (converter.convert(expectedValue, Boolean.class)) {
-            return cb.isNotNull(path(root));
-        } else {
-            return cb.isNull(path(root));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-        	return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-        	return false;
-        }
-        if (!super.equals(o)) {
-        	return false;
-        }
-        NotNull<?> notNull = (NotNull<?>) o;
-        return Objects.equals(expectedValue, notNull.expectedValue) &&
-                Objects.equals(converter, notNull.converter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), expectedValue, converter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "NotNull[" +
-                "expectedValue='" + expectedValue + '\'' +
-                ", converter=" + converter +
-                ", path=" + path +
-                ']';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

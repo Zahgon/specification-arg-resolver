@@ -21,11 +21,9 @@ import net.kaczmarzyk.spring.data.jpa.utils.TypeUtil;
 import org.springframework.context.support.AbstractApplicationContext;
 import org.springframework.core.convert.ConversionService;
 import org.springframework.data.jpa.domain.Specification;
-
 import java.lang.annotation.Annotation;
 import java.util.*;
 import java.util.function.Consumer;
-
 import static java.util.Objects.nonNull;
 import static java.util.function.Function.identity;
 import static java.util.stream.Collectors.toMap;
@@ -36,134 +34,80 @@ import static java.util.stream.Collectors.toMap;
  */
 public class SpecificationFactory {
 
-	private final Map<Class<? extends Annotation>, SpecificationResolver<? extends Annotation>> resolversBySupportedType;
+    private final Map<Class<? extends Annotation>, SpecificationResolver<? extends Annotation>> resolversBySupportedType;
 
-	public SpecificationFactory(
-			ConversionService conversionService,
-			AbstractApplicationContext abstractApplicationContext,
-			Locale defaultLocale,
-			IgnoreCaseStrategy defaultIgnoreCaseStrategy,
-			CharEscaper defaultCharEscaper
-	) {
-		if (defaultIgnoreCaseStrategy == null) {
-			throw new IllegalArgumentException("IgnoreCaseStrategy must not be null");
-		}
-		SimpleSpecificationResolver simpleSpecificationResolver = new SimpleSpecificationResolver(
-				conversionService,
-				abstractApplicationContext,
-				defaultLocale,
-				defaultIgnoreCaseStrategy,
-				defaultCharEscaper
-		);
+    public SpecificationFactory(ConversionService conversionService, AbstractApplicationContext abstractApplicationContext, Locale defaultLocale, IgnoreCaseStrategy defaultIgnoreCaseStrategy, CharEscaper defaultCharEscaper) {
+        if (defaultIgnoreCaseStrategy == null) {
+            throw new IllegalArgumentException("IgnoreCaseStrategy must not be null");
+        }
+        SimpleSpecificationResolver simpleSpecificationResolver = new SimpleSpecificationResolver(conversionService, abstractApplicationContext, defaultLocale, defaultIgnoreCaseStrategy, defaultCharEscaper);
+        resolversBySupportedType = Arrays.asList(simpleSpecificationResolver, new OrSpecificationResolver(simpleSpecificationResolver), new DisjunctionSpecificationResolver(simpleSpecificationResolver), new ConjunctionSpecificationResolver(simpleSpecificationResolver), new AndSpecificationResolver(simpleSpecificationResolver), new JoinSpecificationResolver(), new JoinFetchSpecificationResolver(), new RepeatedJoinFetchResolver(), new RepeatedJoinResolver()).stream().collect(toMap(SpecificationResolver::getSupportedSpecificationDefinition, identity(), (u, v) -> {
+            throw new IllegalStateException(String.format("Duplicate key %s", u));
+        }, LinkedHashMap::new));
+    }
 
-		resolversBySupportedType = Arrays.asList(
-						simpleSpecificationResolver,
-						new OrSpecificationResolver(simpleSpecificationResolver),
-						new DisjunctionSpecificationResolver(simpleSpecificationResolver),
-						new ConjunctionSpecificationResolver(simpleSpecificationResolver),
-						new AndSpecificationResolver(simpleSpecificationResolver),
-						new JoinSpecificationResolver(),
-						new JoinFetchSpecificationResolver(),
-						new RepeatedJoinFetchResolver(),
-						new RepeatedJoinResolver()).stream()
-				.collect(toMap(
-						SpecificationResolver::getSupportedSpecificationDefinition,
-						identity(),
-						(u,v) -> { throw new IllegalStateException(String.format("Duplicate key %s", u)); },
-						LinkedHashMap::new
-				));
+    public Specification<?> createSpecificationDependingOn(ProcessingContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	}
+    private List<Specification<Object>> resolveSpec(ProcessingContext context) {
+        List<Specification<Object>> specAccumulator = new ArrayList<>();
+        resolveSpecFromInterfaceAnnotations(context, specAccumulator);
+        resolveSpecFromParameterAnnotations(context, specAccumulator);
+        return specAccumulator;
+    }
 
-	public Specification<?> createSpecificationDependingOn(ProcessingContext context) {
-		List<Specification<Object>> specs = resolveSpec(context);
+    private void resolveSpecFromParameterAnnotations(ProcessingContext context, List<Specification<Object>> accum) {
+        forEachSupportedSpecificationDefinition(context.getParameterAnnotations(), specDefinition -> {
+            Specification<Object> specification = buildSpecification(context, specDefinition);
+            if (nonNull(specification) && !specification.equals(Specification.unrestricted())) {
+                accum.add(specification);
+            }
+        });
+    }
 
-		if (specs.isEmpty()) {
-			specs = List.of(Specification.unrestricted());
-		}
+    private void resolveSpecFromInterfaceAnnotations(ProcessingContext context, List<Specification<Object>> accumulator) {
+        Collection<Class<?>> ifaceTree = TypeUtil.interfaceTree(context.getParameterType());
+        for (Class<?> iface : ifaceTree) {
+            forEachSupportedInterfaceSpecificationDefinition(iface, (specDefinition) -> {
+                Specification<Object> specification = buildSpecification(context, specDefinition);
+                if (nonNull(specification) && !specification.equals(Specification.unrestricted())) {
+                    accumulator.add(specification);
+                }
+            });
+        }
+    }
 
-		Specification<Object> spec = specs.size() == 1 ? specs.iterator().next() : new net.kaczmarzyk.spring.data.jpa.domain.Conjunction<>(specs);
+    private Specification<Object> buildSpecification(ProcessingContext context, Annotation specDef) {
+        SpecificationResolver resolver = resolversBySupportedType.get(specDef.annotationType());
+        if (resolver == null) {
+            throw new IllegalArgumentException("Definition is not supported. " + "Specification resolver is not able to build specification from definition of type :" + specDef.annotationType());
+        }
+        return resolver.buildSpecification(context, specDef);
+    }
 
-		if (context.getParameterType().isAssignableFrom(spec.getClass())) {
-			return spec;
-		} else {
-			return (Specification<?>) EnhancerUtil.wrapWithIfaceImplementation(context.getParameterType(), spec);
-		}
-	}
+    private void forEachSupportedSpecificationDefinition(Annotation[] parameterAnnotations, Consumer<Annotation> specificationBuilder) {
+        for (Annotation annotation : parameterAnnotations) {
+            for (Class<? extends Annotation> annotationType : resolversBySupportedType.keySet()) {
+                if (annotationType.isAssignableFrom(annotation.getClass())) {
+                    specificationBuilder.accept(annotation);
+                }
+            }
+        }
+    }
 
-	private List<Specification<Object>> resolveSpec(ProcessingContext context) {
-		List<Specification<Object>> specAccumulator = new ArrayList<>();
+    private void forEachSupportedInterfaceSpecificationDefinition(Class<?> target, Consumer<Annotation> specificationBuilder) {
+        if (target.getAnnotations().length != 0) {
+            for (Class<? extends Annotation> annotationType : resolversBySupportedType.keySet()) {
+                Annotation potentialAnnotation = target.getAnnotation(annotationType);
+                if (potentialAnnotation != null) {
+                    specificationBuilder.accept(potentialAnnotation);
+                }
+            }
+        }
+    }
 
-		resolveSpecFromInterfaceAnnotations(context, specAccumulator);
-		resolveSpecFromParameterAnnotations(context, specAccumulator);
-
-		return specAccumulator;
-	}
-
-	private void resolveSpecFromParameterAnnotations(ProcessingContext context,
-													 List<Specification<Object>> accum) {
-		forEachSupportedSpecificationDefinition(
-				context.getParameterAnnotations(),
-				specDefinition -> {
-					Specification<Object> specification = buildSpecification(context, specDefinition);
-					if (nonNull(specification) && !specification.equals(Specification.unrestricted())) {
-						accum.add(specification);
-					}
-				}
-		);
-	}
-
-	private void resolveSpecFromInterfaceAnnotations(ProcessingContext context,
-	                                                 List<Specification<Object>> accumulator) {
-		Collection<Class<?>> ifaceTree = TypeUtil.interfaceTree(context.getParameterType());
-
-		for (Class<?> iface : ifaceTree) {
-			forEachSupportedInterfaceSpecificationDefinition(iface,
-					(specDefinition) -> {
-						Specification<Object> specification = buildSpecification(context, specDefinition);
-						if (nonNull(specification) && !specification.equals(Specification.unrestricted())) {
-							accumulator.add(specification);
-						}
-					}
-			);
-		}
-	}
-
-	private Specification<Object> buildSpecification(ProcessingContext context, Annotation specDef) {
-		SpecificationResolver resolver = resolversBySupportedType.get(specDef.annotationType());
-
-		if (resolver == null) {
-			throw new IllegalArgumentException(
-					"Definition is not supported. " +
-							"Specification resolver is not able to build specification from definition of type :" + specDef.annotationType()
-			);
-		}
-
-		return resolver.buildSpecification(context, specDef);
-	}
-
-	private void forEachSupportedSpecificationDefinition(Annotation[] parameterAnnotations, Consumer<Annotation> specificationBuilder) {
-		for (Annotation annotation : parameterAnnotations) {
-			for (Class<? extends Annotation> annotationType : resolversBySupportedType.keySet()) {
-				if (annotationType.isAssignableFrom(annotation.getClass())) {
-					specificationBuilder.accept(annotation);
-				}
-			}
-		}
-	}
-
-	private void forEachSupportedInterfaceSpecificationDefinition(Class<?> target, Consumer<Annotation> specificationBuilder) {
-		if (target.getAnnotations().length != 0) {
-			for (Class<? extends Annotation> annotationType : resolversBySupportedType.keySet()) {
-				Annotation potentialAnnotation = target.getAnnotation(annotationType);
-				if (potentialAnnotation != null) {
-					specificationBuilder.accept(potentialAnnotation);
-				}
-			}
-		}
-	}
-
-	public Set<Class<? extends Annotation>> getResolversBySupportedType() {
-		return resolversBySupportedType.keySet();
-	}
+    public Set<Class<? extends Annotation>> getResolversBySupportedType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

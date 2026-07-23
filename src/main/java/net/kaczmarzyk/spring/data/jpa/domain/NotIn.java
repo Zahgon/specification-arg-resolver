@@ -17,82 +17,60 @@ package net.kaczmarzyk.spring.data.jpa.domain;
 
 import java.util.Arrays;
 import java.util.Objects;
-
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Path;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
-
 import net.kaczmarzyk.spring.data.jpa.utils.Converter;
 import net.kaczmarzyk.spring.data.jpa.utils.QueryContext;
 
 /**
  * <p>Negation of {@link net.kaczmarzyk.spring.data.jpa.domain.In In}.</p>
- * 
+ *
  * <p>Filters with "not in" where-clause (e.g. {@code where firstName not in ("Homer", "Marge")}).</p>
- * 
- * <p>Values to match against should be provided as multiple values of a single HTTP parameter, eg.: 
+ *
+ * <p>Values to match against should be provided as multiple values of a single HTTP parameter, eg.:
  *  {@code GET http://myhost/customers?firstName=Homer&firstName=Marge}.</p>
- * 
+ *
  * <p>Supports multiple field types: strings, numbers, booleans, enums, dates.</p>
- * 
+ *
  * @author Tomasz Kaczmarzyk
  */
 public class NotIn<T> extends PathSpecification<T> {
 
-	private static final long serialVersionUID = 1L;
-	
-	private String[] allowedValues;
-	private Converter converter;
+    private static final long serialVersionUID = 1L;
 
-	public NotIn(QueryContext queryContext, String path, String[] httpParamValues, Converter converter) {
-		super(queryContext, path);
-		if (httpParamValues == null || httpParamValues.length < 1) {
-			throw new IllegalArgumentException("Invalid size of 'httpParamValues' array, Expected at least 1 but was " + Arrays.toString(httpParamValues));
-		}
-		this.allowedValues = httpParamValues;
-		this.converter = converter;
-	}
-	
-	@Override
-	public Predicate toPredicate(Root<T> root, CriteriaQuery<?> query, CriteriaBuilder cb) {
-		Path<?> path = path(root);
-		Class<?> typeOnPath = path.getJavaType();
-		return path.in(converter.convert(Arrays.asList(allowedValues), typeOnPath)).not();
-	}
+    private String[] allowedValues;
 
-	@Override
-	public int hashCode() {
-		final int prime = 31;
-		int result = super.hashCode();
-		result = prime * result + Arrays.hashCode(allowedValues);
-		result = prime * result + ((converter == null) ? 0 : converter.hashCode());
-		return result;
-	}
+    private Converter converter;
 
-	@Override
-	public boolean equals(Object o) {
-		if (this == o) {
-			return true;
-		}
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
-		if (!super.equals(o)) {
-			return false;
-		}
-		NotIn<?> notIn = (NotIn<?>) o;
-		return Arrays.equals(allowedValues, notIn.allowedValues) &&
-				Objects.equals(converter, notIn.converter);
-	}
+    public NotIn(QueryContext queryContext, String path, String[] httpParamValues, Converter converter) {
+        super(queryContext, path);
+        if (httpParamValues == null || httpParamValues.length < 1) {
+            throw new IllegalArgumentException("Invalid size of 'httpParamValues' array, Expected at least 1 but was " + Arrays.toString(httpParamValues));
+        }
+        this.allowedValues = httpParamValues;
+        this.converter = converter;
+    }
 
-	@Override
-	public String toString() {
-		return "NotIn[" +
-				"allowedValues=" + Arrays.toString(allowedValues) +
-				", converter=" + converter +
-				", path='" + path + '\'' +
-				']';
-	}
+    @Override
+    public Predicate toPredicate(Root<T> root, CriteriaQuery<?> query, CriteriaBuilder cb) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

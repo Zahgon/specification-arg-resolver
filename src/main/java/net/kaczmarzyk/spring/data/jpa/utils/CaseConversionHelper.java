@@ -18,7 +18,6 @@ package net.kaczmarzyk.spring.data.jpa.utils;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.Expression;
 import net.kaczmarzyk.spring.data.jpa.domain.IgnoreCaseStrategy;
-
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
@@ -32,84 +31,29 @@ import java.util.Objects;
  */
 public class CaseConversionHelper {
 
-    /**
-     * Applies case conversion to both column expression and value according to the strategy.
-     */
     @SuppressWarnings("deprecation")
-    public static ConvertedExpressions applyCaseConversion(
-            CriteriaBuilder cb,
-            Expression<String> columnExpression,
-            String value,
-            IgnoreCaseStrategy strategy,
-            Locale locale) {
-
-        IgnoreCaseStrategy effectiveStrategy = strategy != null ? strategy : IgnoreCaseStrategy.DATABASE_UPPER;
-
-        if (effectiveStrategy == IgnoreCaseStrategy.APPLICATION) {
-            Locale effectiveLocale = locale != null ? locale : Locale.getDefault();
-            String convertedValue = value.toUpperCase(effectiveLocale);
-            return new ConvertedExpressions(
-                    cb.upper(columnExpression),
-                    cb.literal(convertedValue)
-            );
-        }
-
-        return new ConvertedExpressions(
-                applyDatabaseCaseConversion(cb, columnExpression, effectiveStrategy),
-                applyDatabaseCaseConversion(cb, cb.literal(value), effectiveStrategy)
-        );
+    public static ConvertedExpressions applyCaseConversion(CriteriaBuilder cb, Expression<String> columnExpression, String value, IgnoreCaseStrategy strategy, Locale locale) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies case conversion to both column expression and value according to the strategy.
-     */
     @SuppressWarnings("deprecation")
-    public static ConvertedExpressionsList applyCaseConversion(
-            CriteriaBuilder cb,
-            Expression<String> columnExpression,
-            String[] values,
-            IgnoreCaseStrategy strategy,
-            Locale locale) {
-
-        IgnoreCaseStrategy effectiveStrategy = strategy != null ? strategy : IgnoreCaseStrategy.DATABASE_UPPER;
-
-        if (effectiveStrategy == IgnoreCaseStrategy.APPLICATION) {
-            Locale effectiveLocale = locale != null ? locale : Locale.getDefault();
-            List<Expression<String>> convertedValues = Arrays.stream(values)
-                    .map(value -> cb.literal(value.toUpperCase(effectiveLocale)))
-                    .toList();
-            return new ConvertedExpressionsList(
-                    cb.upper(columnExpression),
-                    convertedValues
-            );
-        }
-
-        return new ConvertedExpressionsList(
-                applyDatabaseCaseConversion(cb, columnExpression, effectiveStrategy),
-                Arrays.stream(values)
-                        .map(value -> applyDatabaseCaseConversion(cb, cb.literal(value), effectiveStrategy))
-                        .toList()
-        );
+    public static ConvertedExpressionsList applyCaseConversion(CriteriaBuilder cb, Expression<String> columnExpression, String[] values, IgnoreCaseStrategy strategy, Locale locale) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static Expression<String> applyDatabaseCaseConversion(
-            CriteriaBuilder cb,
-            Expression<String> expression,
-            IgnoreCaseStrategy strategy) {
-
+    private static Expression<String> applyDatabaseCaseConversion(CriteriaBuilder cb, Expression<String> expression, IgnoreCaseStrategy strategy) {
         IgnoreCaseStrategy effectiveStrategy = strategy != null ? strategy : IgnoreCaseStrategy.DATABASE_UPPER;
-
-        return switch (effectiveStrategy) {
-            case DATABASE_UPPER -> cb.upper(expression);
-            case DATABASE_LOWER -> cb.lower(expression);
-            default -> throw new IllegalArgumentException("Unknown case strategy: " + effectiveStrategy);
+        return switch(effectiveStrategy) {
+            case DATABASE_UPPER ->
+                cb.upper(expression);
+            case DATABASE_LOWER ->
+                cb.lower(expression);
+            default ->
+                throw new IllegalArgumentException("Unknown case strategy: " + effectiveStrategy);
         };
     }
 
-    public record ConvertedExpressions(
-            Expression<String> column,
-            Expression<String> value
-    ) {
+    public record ConvertedExpressions(Expression<String> column, Expression<String> value) {
 
         /**
          * Creates a new instance with the given expressions.
@@ -128,10 +72,7 @@ public class CaseConversionHelper {
         }
     }
 
-    public record ConvertedExpressionsList(
-            Expression<String> column,
-            List<Expression<String>> values
-    ) {
+    public record ConvertedExpressionsList(Expression<String> column, List<Expression<String>> values) {
 
         /**
          * Creates a new instance with the given expressions.

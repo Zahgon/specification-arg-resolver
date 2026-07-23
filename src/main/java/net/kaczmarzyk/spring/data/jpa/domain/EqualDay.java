@@ -22,10 +22,8 @@ import jakarta.persistence.criteria.Root;
 import jakarta.persistence.criteria.Expression;
 import net.kaczmarzyk.spring.data.jpa.utils.Converter;
 import net.kaczmarzyk.spring.data.jpa.utils.QueryContext;
-
 import java.util.Arrays;
 import java.util.Objects;
-
 import static net.kaczmarzyk.spring.data.jpa.utils.DateTimeUtils.startOfDay;
 import static net.kaczmarzyk.spring.data.jpa.utils.DateTimeUtils.startOfNextDay;
 
@@ -39,58 +37,38 @@ import static net.kaczmarzyk.spring.data.jpa.utils.DateTimeUtils.startOfNextDay;
  */
 public class EqualDay<T> extends PathSpecification<T> {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	private final String expectedDay;
-	private final Converter converter;
+    private final String expectedDay;
 
-	public EqualDay(QueryContext queryContext, String path, String[] httpParamValues, Converter converter) {
-		super(queryContext, path);
-		if (httpParamValues == null || httpParamValues.length != 1) {
-			throw new IllegalArgumentException("Invalid size of 'httpParamValues' array, Expected 1 but was " + Arrays.toString(httpParamValues));
-		}
-		this.converter = converter;
-		this.expectedDay = httpParamValues[0];
-	}
+    private final Converter converter;
 
-	@Override
-	public Predicate toPredicate(Root<T> root, CriteriaQuery<?> query, CriteriaBuilder criteriaBuilder) {
-		Expression<Comparable<Object>> targetExpression = path(root);
-		Class<?> typeOnPath = targetExpression.getJavaType();
+    public EqualDay(QueryContext queryContext, String path, String[] httpParamValues, Converter converter) {
+        super(queryContext, path);
+        if (httpParamValues == null || httpParamValues.length != 1) {
+            throw new IllegalArgumentException("Invalid size of 'httpParamValues' array, Expected 1 but was " + Arrays.toString(httpParamValues));
+        }
+        this.converter = converter;
+        this.expectedDay = httpParamValues[0];
+    }
 
-		Object targetDayDate = converter.convert(expectedDay, typeOnPath);
-		Predicate lowerBoundaryPredicate = criteriaBuilder.greaterThanOrEqualTo(targetExpression, (Comparable<Object>) startOfDay(targetDayDate));
-		Predicate upperBoundaryPredicate = criteriaBuilder.lessThan(targetExpression, (Comparable<Object>) startOfNextDay(targetDayDate));
-		return criteriaBuilder.and(lowerBoundaryPredicate, upperBoundaryPredicate);
-	}
+    @Override
+    public Predicate toPredicate(Root<T> root, CriteriaQuery<?> query, CriteriaBuilder criteriaBuilder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean equals(Object o) {
-		if (this == o) {
-			return true;
-		}
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
-		if (!super.equals(o)) {
-			return false;
-		}
-		EqualDay<?> equalDay = (EqualDay<?>) o;
-		return Objects.equals(expectedDay, equalDay.expectedDay) &&
-				Objects.equals(converter, equalDay.converter);
-	}
+    @Override
+    public boolean equals(Object o) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int hashCode() {
-		return Objects.hash(super.hashCode(), expectedDay, converter);
-	}
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		return "EqualDay[" +
-				"expectedDay='" + expectedDay + '\'' +
-				", converter=" + converter +
-				", path='" + super.path + '\'' +
-				']';
-	}
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

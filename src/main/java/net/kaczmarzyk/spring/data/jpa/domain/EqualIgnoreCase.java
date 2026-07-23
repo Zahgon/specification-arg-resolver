@@ -18,7 +18,6 @@ package net.kaczmarzyk.spring.data.jpa.domain;
 import net.kaczmarzyk.spring.data.jpa.utils.CaseConversionHelper;
 import net.kaczmarzyk.spring.data.jpa.utils.Converter;
 import net.kaczmarzyk.spring.data.jpa.utils.QueryContext;
-
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Predicate;
@@ -42,8 +41,11 @@ public class EqualIgnoreCase<T> extends PathSpecification<T> implements IgnoreCa
     private static final long serialVersionUID = 2L;
 
     protected String expectedValue;
+
     private Converter converter;
+
     private IgnoreCaseStrategy ignoreCaseStrategy;
+
     private Locale locale;
 
     public EqualIgnoreCase(QueryContext queryContext, String path, String[] httpParamValues, Converter converter) {
@@ -57,59 +59,32 @@ public class EqualIgnoreCase<T> extends PathSpecification<T> implements IgnoreCa
 
     @Override
     public Predicate toPredicate(Root<T> root, CriteriaQuery<?> query, CriteriaBuilder cb) {
-
-        if (path(root).getJavaType().equals(String.class)) {
-            var converted = CaseConversionHelper.applyCaseConversion(
-                cb,
-                this.<String>path(root),
-                expectedValue,
-                ignoreCaseStrategy,
-                locale
-            );
-            return cb.equal(converted.column(), converted.value());
-        }
-
-        Class<?> typeOnPath = path(root).getJavaType();
-        return cb.equal(path(root), converter.convert(expectedValue, typeOnPath, true));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public void setIgnoreCaseStrategy(IgnoreCaseStrategy ignoreCaseStrategy) {
-        this.ignoreCaseStrategy = ignoreCaseStrategy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-	@Override
-	@Deprecated
-	public void setLocale(Locale locale) {
-		this.locale = locale;
-	}
+    @Override
+    @Deprecated
+    public void setLocale(Locale locale) {
+        this.locale = locale;
+    }
 
     @Override
-	public int hashCode() {
-		final int prime = 31;
-		int result = super.hashCode();
-		result = prime * result + Objects.hash(converter, expectedValue, ignoreCaseStrategy, locale);
-		return result;
-	}
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean equals(Object obj) {
-		if (this == obj) {
-			return true;
-		}
-		if (!super.equals(obj)) {
-			return false;
-		}
-		if (getClass() != obj.getClass()) {
-			return false;
-		}
-		EqualIgnoreCase other = (EqualIgnoreCase) obj;
-		return Objects.equals(converter, other.converter) && Objects.equals(expectedValue, other.expectedValue) 
-			&& Objects.equals(ignoreCaseStrategy, other.ignoreCaseStrategy) && Objects.equals(locale, other.locale);
-	}
+    @Override
+    public boolean equals(Object obj) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
+    @Override
     public String toString() {
-        return "EqualIgnoreCase [expectedValue=" + expectedValue + ", converter=" + converter + ", path=" + super.path + ", ignoreCaseStrategy=" + ignoreCaseStrategy + ", locale=" + locale + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -17,7 +17,6 @@ package net.kaczmarzyk.spring.data.jpa.web;
 
 import net.kaczmarzyk.spring.data.jpa.web.annotation.Join;
 import org.springframework.data.jpa.domain.Specification;
-
 import java.lang.annotation.Annotation;
 
 /**
@@ -25,14 +24,13 @@ import java.lang.annotation.Annotation;
  */
 class JoinSpecificationResolver implements SpecificationResolver<Join> {
 
-	@Override
-	public Class<? extends Annotation> getSupportedSpecificationDefinition() {
-		return Join.class;
-	}
+    @Override
+    public Class<? extends Annotation> getSupportedSpecificationDefinition() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Specification<Object> buildSpecification(ProcessingContext context, Join joinDef) {
-		return new net.kaczmarzyk.spring.data.jpa.domain.Join<Object>(context.queryContext(), joinDef.path(), joinDef.alias(), joinDef.type(), joinDef.distinct());
-	}
-
+    @Override
+    public Specification<Object> buildSpecification(ProcessingContext context, Join joinDef) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

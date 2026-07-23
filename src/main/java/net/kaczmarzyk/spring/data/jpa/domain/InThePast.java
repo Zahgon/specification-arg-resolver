@@ -16,7 +16,6 @@
 package net.kaczmarzyk.spring.data.jpa.domain;
 
 import net.kaczmarzyk.spring.data.jpa.utils.QueryContext;
-
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Predicate;
@@ -31,17 +30,14 @@ import jakarta.persistence.criteria.Expression;
  */
 public class InThePast<T, TimeType extends Comparable<TimeType>> extends PathSpecification<T> implements ZeroArgSpecification {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	public InThePast(QueryContext queryContext, String path, String[] args) {
-		super(queryContext, path);
-	}
+    public InThePast(QueryContext queryContext, String path, String[] args) {
+        super(queryContext, path);
+    }
 
-	@Override
-	public Predicate toPredicate(Root<T> root, CriteriaQuery<?> query, CriteriaBuilder cb) {
-		Expression<TimeType> rootPath = path(root);
-		Expression<TimeType> currentTimestamp = (Expression<TimeType>) cb.currentTimestamp();
-
-		return cb.lessThan(rootPath, currentTimestamp);
-	}
+    @Override
+    public Predicate toPredicate(Root<T> root, CriteriaQuery<?> query, CriteriaBuilder cb) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

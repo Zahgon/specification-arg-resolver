@@ -25,10 +25,8 @@ import org.springframework.web.bind.support.WebDataBinderFactory;
 import org.springframework.web.context.request.NativeWebRequest;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.method.support.ModelAndViewContainer;
-
 import java.lang.annotation.Annotation;
 import java.util.Locale;
-
 
 /**
  * @author Tomasz Kaczmarzyk
@@ -36,130 +34,120 @@ import java.util.Locale;
  */
 public class SpecificationArgumentResolver implements HandlerMethodArgumentResolver {
 
-	private static final IgnoreCaseStrategy DEFAULT_IGNORE_CASE_STRATEGY = IgnoreCaseStrategy.DATABASE_UPPER;
-	private static final CharEscaper DEFAULT_CHAR_ESCAPER = CharEscaper.DISABLED;
+    private static final IgnoreCaseStrategy DEFAULT_IGNORE_CASE_STRATEGY = IgnoreCaseStrategy.DATABASE_UPPER;
 
-	private final SpecificationFactory specificationFactory;
+    private static final CharEscaper DEFAULT_CHAR_ESCAPER = CharEscaper.DISABLED;
 
-	public SpecificationArgumentResolver() {
-		 this(null, null, Locale.getDefault(), DEFAULT_IGNORE_CASE_STRATEGY, DEFAULT_CHAR_ESCAPER);
-	}
+    private final SpecificationFactory specificationFactory;
 
-	public SpecificationArgumentResolver(ConversionService conversionService) {
-		this(conversionService, null, Locale.getDefault(), DEFAULT_IGNORE_CASE_STRATEGY, DEFAULT_CHAR_ESCAPER);
-	}
+    public SpecificationArgumentResolver() {
+        this(null, null, Locale.getDefault(), DEFAULT_IGNORE_CASE_STRATEGY, DEFAULT_CHAR_ESCAPER);
+    }
 
-	public SpecificationArgumentResolver(ConversionService conversionService, Locale defaultLocale) {
-		this(conversionService, null, defaultLocale, DEFAULT_IGNORE_CASE_STRATEGY, DEFAULT_CHAR_ESCAPER);
-	}
+    public SpecificationArgumentResolver(ConversionService conversionService) {
+        this(conversionService, null, Locale.getDefault(), DEFAULT_IGNORE_CASE_STRATEGY, DEFAULT_CHAR_ESCAPER);
+    }
 
-	public SpecificationArgumentResolver(ConversionService conversionService, AbstractApplicationContext abstractApplicationContext) {
-		this(conversionService, abstractApplicationContext, Locale.getDefault(), DEFAULT_IGNORE_CASE_STRATEGY, DEFAULT_CHAR_ESCAPER);
-	}
+    public SpecificationArgumentResolver(ConversionService conversionService, Locale defaultLocale) {
+        this(conversionService, null, defaultLocale, DEFAULT_IGNORE_CASE_STRATEGY, DEFAULT_CHAR_ESCAPER);
+    }
 
-	public SpecificationArgumentResolver(Locale defaultLocale) {
-		this(null, null, defaultLocale, DEFAULT_IGNORE_CASE_STRATEGY, DEFAULT_CHAR_ESCAPER);
-	}
+    public SpecificationArgumentResolver(ConversionService conversionService, AbstractApplicationContext abstractApplicationContext) {
+        this(conversionService, abstractApplicationContext, Locale.getDefault(), DEFAULT_IGNORE_CASE_STRATEGY, DEFAULT_CHAR_ESCAPER);
+    }
 
-	public SpecificationArgumentResolver(AbstractApplicationContext applicationContext) {
-		this(null, applicationContext, Locale.getDefault(), DEFAULT_IGNORE_CASE_STRATEGY, DEFAULT_CHAR_ESCAPER);
-	}
+    public SpecificationArgumentResolver(Locale defaultLocale) {
+        this(null, null, defaultLocale, DEFAULT_IGNORE_CASE_STRATEGY, DEFAULT_CHAR_ESCAPER);
+    }
 
-	public SpecificationArgumentResolver(AbstractApplicationContext applicationContext, Locale defaultLocale) {
-		this(null, applicationContext, defaultLocale, DEFAULT_IGNORE_CASE_STRATEGY, DEFAULT_CHAR_ESCAPER);
-	}
+    public SpecificationArgumentResolver(AbstractApplicationContext applicationContext) {
+        this(null, applicationContext, Locale.getDefault(), DEFAULT_IGNORE_CASE_STRATEGY, DEFAULT_CHAR_ESCAPER);
+    }
 
-	public SpecificationArgumentResolver(ConversionService conversionService, AbstractApplicationContext abstractApplicationContext, Locale defaultLocale) {
-		this(conversionService, abstractApplicationContext, defaultLocale, DEFAULT_IGNORE_CASE_STRATEGY, DEFAULT_CHAR_ESCAPER);
-	}
+    public SpecificationArgumentResolver(AbstractApplicationContext applicationContext, Locale defaultLocale) {
+        this(null, applicationContext, defaultLocale, DEFAULT_IGNORE_CASE_STRATEGY, DEFAULT_CHAR_ESCAPER);
+    }
 
-	public SpecificationArgumentResolver(IgnoreCaseStrategy ignoreCaseStrategy) {
-		this(null, null, Locale.getDefault(), ignoreCaseStrategy, DEFAULT_CHAR_ESCAPER);
-	}
+    public SpecificationArgumentResolver(ConversionService conversionService, AbstractApplicationContext abstractApplicationContext, Locale defaultLocale) {
+        this(conversionService, abstractApplicationContext, defaultLocale, DEFAULT_IGNORE_CASE_STRATEGY, DEFAULT_CHAR_ESCAPER);
+    }
 
-	public SpecificationArgumentResolver(ConversionService conversionService, IgnoreCaseStrategy ignoreCaseStrategy) {
-		this(conversionService, null, Locale.getDefault(), ignoreCaseStrategy, DEFAULT_CHAR_ESCAPER);
-	}
+    public SpecificationArgumentResolver(IgnoreCaseStrategy ignoreCaseStrategy) {
+        this(null, null, Locale.getDefault(), ignoreCaseStrategy, DEFAULT_CHAR_ESCAPER);
+    }
 
-	public SpecificationArgumentResolver(AbstractApplicationContext applicationContext, IgnoreCaseStrategy ignoreCaseStrategy) {
-		this(null, applicationContext, Locale.getDefault(), ignoreCaseStrategy, DEFAULT_CHAR_ESCAPER);
-	}
+    public SpecificationArgumentResolver(ConversionService conversionService, IgnoreCaseStrategy ignoreCaseStrategy) {
+        this(conversionService, null, Locale.getDefault(), ignoreCaseStrategy, DEFAULT_CHAR_ESCAPER);
+    }
 
-	public SpecificationArgumentResolver(CharEscaper charEscaper) {
-		this(null, null, Locale.getDefault(), DEFAULT_IGNORE_CASE_STRATEGY, charEscaper);
-	}
+    public SpecificationArgumentResolver(AbstractApplicationContext applicationContext, IgnoreCaseStrategy ignoreCaseStrategy) {
+        this(null, applicationContext, Locale.getDefault(), ignoreCaseStrategy, DEFAULT_CHAR_ESCAPER);
+    }
 
-	public SpecificationArgumentResolver(ConversionService conversionService, CharEscaper charEscaper) {
-		this(conversionService, null, Locale.getDefault(), DEFAULT_IGNORE_CASE_STRATEGY, charEscaper);
-	}
+    public SpecificationArgumentResolver(CharEscaper charEscaper) {
+        this(null, null, Locale.getDefault(), DEFAULT_IGNORE_CASE_STRATEGY, charEscaper);
+    }
 
-	public SpecificationArgumentResolver(AbstractApplicationContext applicationContext, CharEscaper charEscaper) {
-		this(null, applicationContext, Locale.getDefault(), DEFAULT_IGNORE_CASE_STRATEGY, charEscaper);
-	}
+    public SpecificationArgumentResolver(ConversionService conversionService, CharEscaper charEscaper) {
+        this(conversionService, null, Locale.getDefault(), DEFAULT_IGNORE_CASE_STRATEGY, charEscaper);
+    }
 
-	public SpecificationArgumentResolver(Locale defaultLocale, CharEscaper charEscaper) {
-		this(null, null, defaultLocale, DEFAULT_IGNORE_CASE_STRATEGY, charEscaper);
-	}
+    public SpecificationArgumentResolver(AbstractApplicationContext applicationContext, CharEscaper charEscaper) {
+        this(null, applicationContext, Locale.getDefault(), DEFAULT_IGNORE_CASE_STRATEGY, charEscaper);
+    }
 
-	public SpecificationArgumentResolver(IgnoreCaseStrategy ignoreCaseStrategy, CharEscaper charEscaper) {
-		this(null, null, Locale.getDefault(), ignoreCaseStrategy, charEscaper);
-	}
+    public SpecificationArgumentResolver(Locale defaultLocale, CharEscaper charEscaper) {
+        this(null, null, defaultLocale, DEFAULT_IGNORE_CASE_STRATEGY, charEscaper);
+    }
 
-	public SpecificationArgumentResolver(ConversionService conversionService, AbstractApplicationContext applicationContext,
-	                                     Locale defaultLocale, IgnoreCaseStrategy ignoreCaseStrategy) {
-		this(conversionService, applicationContext, defaultLocale, ignoreCaseStrategy, DEFAULT_CHAR_ESCAPER);
-	}
+    public SpecificationArgumentResolver(IgnoreCaseStrategy ignoreCaseStrategy, CharEscaper charEscaper) {
+        this(null, null, Locale.getDefault(), ignoreCaseStrategy, charEscaper);
+    }
 
-	public SpecificationArgumentResolver(ConversionService conversionService, AbstractApplicationContext abstractApplicationContext,
-										 Locale defaultLocale, IgnoreCaseStrategy ignoreCaseStrategy, CharEscaper charEscaper) {
-		IgnoreCaseStrategy effectiveStrategy = ignoreCaseStrategy != null ? ignoreCaseStrategy : DEFAULT_IGNORE_CASE_STRATEGY;
-		CharEscaper effectiveCharEscaper = charEscaper != null ? charEscaper : DEFAULT_CHAR_ESCAPER;
-		this.specificationFactory = new SpecificationFactory(conversionService, abstractApplicationContext, defaultLocale, effectiveStrategy, effectiveCharEscaper);
-	}
+    public SpecificationArgumentResolver(ConversionService conversionService, AbstractApplicationContext applicationContext, Locale defaultLocale, IgnoreCaseStrategy ignoreCaseStrategy) {
+        this(conversionService, applicationContext, defaultLocale, ignoreCaseStrategy, DEFAULT_CHAR_ESCAPER);
+    }
 
-	@Override
-	public boolean supportsParameter(MethodParameter parameter) {
-		Class<?> paramType = parameter.getParameterType();
+    public SpecificationArgumentResolver(ConversionService conversionService, AbstractApplicationContext abstractApplicationContext, Locale defaultLocale, IgnoreCaseStrategy ignoreCaseStrategy, CharEscaper charEscaper) {
+        IgnoreCaseStrategy effectiveStrategy = ignoreCaseStrategy != null ? ignoreCaseStrategy : DEFAULT_IGNORE_CASE_STRATEGY;
+        CharEscaper effectiveCharEscaper = charEscaper != null ? charEscaper : DEFAULT_CHAR_ESCAPER;
+        this.specificationFactory = new SpecificationFactory(conversionService, abstractApplicationContext, defaultLocale, effectiveStrategy, effectiveCharEscaper);
+    }
 
-		return paramType.isInterface() && Specification.class.isAssignableFrom(paramType) && isAnnotated(parameter);
-	}
+    @Override
+    public boolean supportsParameter(MethodParameter parameter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Object resolveArgument(MethodParameter parameter, ModelAndViewContainer mavContainer, NativeWebRequest webRequest,
-	                              WebDataBinderFactory binderFactory) throws Exception {
+    @Override
+    public Object resolveArgument(MethodParameter parameter, ModelAndViewContainer mavContainer, NativeWebRequest webRequest, WebDataBinderFactory binderFactory) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		ProcessingContext context = new WebRequestProcessingContext(parameter, webRequest);
-		return specificationFactory.createSpecificationDependingOn(context);
-	}
+    private boolean isAnnotated(MethodParameter methodParameter) {
+        for (Annotation annotation : methodParameter.getParameterAnnotations()) {
+            for (Class<? extends Annotation> annotationType : specificationFactory.getResolversBySupportedType()) {
+                if (annotationType.equals(annotation.annotationType())) {
+                    return true;
+                }
+            }
+        }
+        return isAnnotatedRecursively(methodParameter.getParameterType());
+    }
 
-	private boolean isAnnotated(MethodParameter methodParameter) {
-		for (Annotation annotation : methodParameter.getParameterAnnotations()) {
-			for (Class<? extends Annotation> annotationType : specificationFactory.getResolversBySupportedType()) {
-				if (annotationType.equals(annotation.annotationType())) {
-					return true;
-				}
-			}
-		}
-
-		return isAnnotatedRecursively(methodParameter.getParameterType());
-	}
-
-	private boolean isAnnotatedRecursively(Class<?> target) {
-		if (target.getAnnotations().length != 0) {
-			for (Class<? extends Annotation> annotationType : specificationFactory.getResolversBySupportedType()) {
-				if (target.getAnnotation(annotationType) != null) {
-					return true;
-				}
-			}
-		}
-
-		for (Class<?> targetInterface : target.getInterfaces()) {
-			if (isAnnotatedRecursively(targetInterface)) {
-				return true;
-			}
-		}
-
-		return false;
-	}
-
+    private boolean isAnnotatedRecursively(Class<?> target) {
+        if (target.getAnnotations().length != 0) {
+            for (Class<? extends Annotation> annotationType : specificationFactory.getResolversBySupportedType()) {
+                if (target.getAnnotation(annotationType) != null) {
+                    return true;
+                }
+            }
+        }
+        for (Class<?> targetInterface : target.getInterfaces()) {
+            if (isAnnotatedRecursively(targetInterface)) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

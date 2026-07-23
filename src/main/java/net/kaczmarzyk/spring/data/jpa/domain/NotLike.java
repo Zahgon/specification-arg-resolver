@@ -23,32 +23,26 @@ import net.kaczmarzyk.spring.data.jpa.utils.QueryContext;
 
 /**
  * <p>A negation of {@link net.kaczmarzyk.spring.data.jpa.domain.Like Like}</p>
- * 
+ *
  * <p>Filters with {@code path not like %pattern%} where-clause.</p>
- * 
+ *
  * @author Tomasz Kaczmarzyk
  */
 public class NotLike<T> extends Like<T> {
-	
-	private static final long serialVersionUID = 1L;
 
-	public NotLike(QueryContext queryContext, String path, String... args) {
-		super(queryContext, path, args);
-	}
+    private static final long serialVersionUID = 1L;
 
-	@Override
-	public Predicate toPredicate(Root<T> root, CriteriaQuery<?> query, CriteriaBuilder builder) {
-		Predicate likePredicate = super.toPredicate(root, query, builder);
-		return builder.not(likePredicate);
-	}
+    public NotLike(QueryContext queryContext, String path, String... args) {
+        super(queryContext, path, args);
+    }
 
-	@Override
-	public String toString() {
-		return "NotLike[" +
-				"argument='" + argument + '\'' +
-				", escapeChar='" + escapeChar + '\'' +
-				", pattern='" + pattern + '\'' +
-				", path='" + path + '\'' +
-				']';
-	}
+    @Override
+    public Predicate toPredicate(Root<T> root, CriteriaQuery<?> query, CriteriaBuilder builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

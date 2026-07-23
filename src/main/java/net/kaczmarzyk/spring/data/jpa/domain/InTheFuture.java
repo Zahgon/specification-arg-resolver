@@ -16,13 +16,11 @@
 package net.kaczmarzyk.spring.data.jpa.domain;
 
 import net.kaczmarzyk.spring.data.jpa.utils.QueryContext;
-
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import jakarta.persistence.criteria.Expression;
-
 
 /**
  * <p>Filters with {@code >} where-clause (e.g. {@code where dateOfBirth > localtimestamp()}).</p>
@@ -32,17 +30,14 @@ import jakarta.persistence.criteria.Expression;
  */
 public class InTheFuture<T, TimeType extends Comparable<TimeType>> extends PathSpecification<T> implements ZeroArgSpecification {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	public InTheFuture(QueryContext queryContext, String path, String[] args) {
-		super(queryContext, path);
-	}
+    public InTheFuture(QueryContext queryContext, String path, String[] args) {
+        super(queryContext, path);
+    }
 
-	@Override
-	public Predicate toPredicate(Root<T> root, CriteriaQuery<?> query, CriteriaBuilder cb) {
-		Expression<TimeType> rootPath = path(root);
-		Expression<TimeType> currentTimestamp = (Expression<TimeType>) cb.currentTimestamp();
-
-		return cb.greaterThan(rootPath, currentTimestamp);
-	}
+    @Override
+    public Predicate toPredicate(Root<T> root, CriteriaQuery<?> query, CriteriaBuilder cb) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

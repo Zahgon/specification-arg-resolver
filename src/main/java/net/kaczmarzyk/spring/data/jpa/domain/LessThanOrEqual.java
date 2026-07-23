@@ -18,37 +18,35 @@ package net.kaczmarzyk.spring.data.jpa.domain;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.Expression;
 import jakarta.persistence.criteria.Predicate;
-
 import net.kaczmarzyk.spring.data.jpa.utils.Converter;
 import net.kaczmarzyk.spring.data.jpa.utils.QueryContext;
 
 /**
  * <p>Filters with less than or equal where-clause (e.g. {@code where firstName <= "Homer"}).</p>
- * 
+ *
  * <p>Supports multiple field types: strings, numbers, booleans, enums, dates.</p>
- * 
- * <p>Field types must be Comparable (e.g, implement the {@code Comparable} interface); this is 
+ *
+ * <p>Field types must be Comparable (e.g, implement the {@code Comparable} interface); this is
  * a JPA constraint.</p>
- * 
+ *
  * <p>NOTE: comparisons are dependent on the underlying database.</p>
  * <p>Comparisons of floats and doubles (especially floats) may be incorrect due to precision loss.</p>
  * <p>Comparisons of booleans may be dependent on the underlying database representation.</p>
  * <p>Comparisons of enums will be of their ordinal or string representations, depending on what you specified to JPA,
  * e.g., {@code @Enumerated(EnumType.STRING)}, {@code @Enumerated(EnumType.ORDINAL)} or the default ({@code @Enumerated(EnumType.ORDINAL)})</p>
- * 
+ *
  * @author TP Diffenbach
  */
 public class LessThanOrEqual<T> extends ComparableSpecification<T> {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	public LessThanOrEqual(QueryContext queryContext, String path, String[] httpParamValues, Converter converter) {
-		super(queryContext, path, httpParamValues, converter);
-	}
+    public LessThanOrEqual(QueryContext queryContext, String path, String[] httpParamValues, Converter converter) {
+        super(queryContext, path, httpParamValues, converter);
+    }
 
-	@Override
-	protected <Y extends Comparable<? super Y>> Predicate makePredicate(CriteriaBuilder cb, Expression<? extends Y> x, Y y) {
-		return cb.lessThanOrEqualTo(x, y);
-	}
-	
+    @Override
+    protected <Y extends Comparable<? super Y>> Predicate makePredicate(CriteriaBuilder cb, Expression<? extends Y> x, Y y) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

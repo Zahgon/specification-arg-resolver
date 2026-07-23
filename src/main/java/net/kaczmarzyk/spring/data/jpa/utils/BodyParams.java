@@ -20,9 +20,9 @@ import java.util.Collections;
 
 public interface BodyParams {
 
-	Collection<String> getParamValues(String paramKey);
+    Collection<String> getParamValues(String paramKey);
 
-	static BodyParams empty() {
-		return paramKey -> Collections.emptyList();
-	}
+    static BodyParams empty() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

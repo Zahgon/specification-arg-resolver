@@ -16,17 +16,15 @@
 package net.kaczmarzyk.spring.data.jpa.web;
 
 import org.springframework.data.jpa.domain.Specification;
-
 import java.lang.annotation.Annotation;
 
 public interface SpecificationResolver<T extends Annotation> {
 
-	default <K extends Annotation> boolean supports(K specDefinition) {
-		return getSupportedSpecificationDefinition().equals(specDefinition.annotationType());
-	}
+    default <K extends Annotation> boolean supports(K specDefinition) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	Class<? extends Annotation> getSupportedSpecificationDefinition();
+    Class<? extends Annotation> getSupportedSpecificationDefinition();
 
-	Specification<Object> buildSpecification(ProcessingContext context, T def);
-
+    Specification<Object> buildSpecification(ProcessingContext context, T def);
 }

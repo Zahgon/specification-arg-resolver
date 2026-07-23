@@ -17,11 +17,9 @@ package net.kaczmarzyk.spring.data.jpa.nativeimage;
 
 import java.lang.reflect.Constructor;
 import java.util.Set;
-
 import org.springframework.aot.hint.ExecutableMode;
 import org.springframework.aot.hint.RuntimeHints;
 import org.springframework.aot.hint.RuntimeHintsRegistrar;
-
 import net.kaczmarzyk.spring.data.jpa.domain.Between;
 import net.kaczmarzyk.spring.data.jpa.domain.Empty;
 import net.kaczmarzyk.spring.data.jpa.domain.EndingWith;
@@ -68,53 +66,10 @@ import net.kaczmarzyk.spring.data.jpa.domain.True;
  */
 public class SpecificationArgumentResolverHintRegistrar implements RuntimeHintsRegistrar {
 
-    private static final Set<Class<?>> SPECIFICATION_CLASSES = Set.of(
-            Between.class,
-            EndingWith.class,
-            EndingWithIgnoreCase.class,
-            Equal.class,
-            EqualDay.class,
-            EqualIgnoreCase.class,
-            False.class,
-            GreaterThan.class,
-            GreaterThanOrEqual.class,
-            In.class,
-            InIgnoreCase.class,
-            InTheFuture.class,
-            InThePast.class,
-            Empty.class,
-            NotEmpty.class,
-            IsEmpty.class,
-            IsFalse.class,
-            IsNotEmpty.class,
-            IsMember.class,
-            IsNotMember.class,
-            IsNull.class,
-            IsNotNull.class,
-            IsTrue.class,
-            LessThan.class,
-            LessThanOrEqual.class,
-            Like.class,
-            LikeIgnoreCase.class,
-            NotEqual.class,
-            NotEqualIgnoreCase.class,
-            NotIn.class,
-            NotInIgnoreCase.class,
-            NotLike.class,
-            NotLikeIgnoreCase.class,
-            NotNull.class,
-            Null.class,
-            StartingWith.class,
-            StartingWithIgnoreCase.class,
-            True.class
-    );
+    private static final Set<Class<?>> SPECIFICATION_CLASSES = Set.of(Between.class, EndingWith.class, EndingWithIgnoreCase.class, Equal.class, EqualDay.class, EqualIgnoreCase.class, False.class, GreaterThan.class, GreaterThanOrEqual.class, In.class, InIgnoreCase.class, InTheFuture.class, InThePast.class, Empty.class, NotEmpty.class, IsEmpty.class, IsFalse.class, IsNotEmpty.class, IsMember.class, IsNotMember.class, IsNull.class, IsNotNull.class, IsTrue.class, LessThan.class, LessThanOrEqual.class, Like.class, LikeIgnoreCase.class, NotEqual.class, NotEqualIgnoreCase.class, NotIn.class, NotInIgnoreCase.class, NotLike.class, NotLikeIgnoreCase.class, NotNull.class, Null.class, StartingWith.class, StartingWithIgnoreCase.class, True.class);
 
     @Override
     public void registerHints(RuntimeHints hints, ClassLoader classLoader) {
-        SPECIFICATION_CLASSES.forEach(specificationClass -> {
-            for (Constructor<?> constructor : specificationClass.getConstructors()) {
-                hints.reflection().registerConstructor(constructor, ExecutableMode.INVOKE);
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

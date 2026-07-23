@@ -17,29 +17,20 @@ package net.kaczmarzyk.spring.data.jpa.web;
 
 import net.kaczmarzyk.spring.data.jpa.web.annotation.JoinFetch;
 import org.springframework.data.jpa.domain.Specification;
-
 import java.lang.annotation.Annotation;
-
 
 /**
  * @author Tomasz Kaczmarzyk
  */
 class JoinFetchSpecificationResolver implements SpecificationResolver<JoinFetch> {
 
-	@Override
-	public Class<? extends Annotation> getSupportedSpecificationDefinition() {
-		return JoinFetch.class;
-	}
+    @Override
+    public Class<? extends Annotation> getSupportedSpecificationDefinition() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Specification<Object> buildSpecification(ProcessingContext context, JoinFetch fetchDef) {
-		return new net.kaczmarzyk.spring.data.jpa.domain.JoinFetch<Object>(
-				context.queryContext(),
-				fetchDef.paths(),
-				fetchDef.alias(),
-				fetchDef.joinType(),
-				fetchDef.distinct()
-		);
-	}
-
+    @Override
+    public Specification<Object> buildSpecification(ProcessingContext context, JoinFetch fetchDef) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

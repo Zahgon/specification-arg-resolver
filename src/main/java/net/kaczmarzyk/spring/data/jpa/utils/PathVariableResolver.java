@@ -23,10 +23,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.context.request.NativeWebRequest;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.HandlerMapping;
-
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.Map;
-
 import static java.util.Collections.emptyMap;
 import static java.util.Objects.nonNull;
 
@@ -47,18 +45,11 @@ import static java.util.Objects.nonNull;
 public abstract class PathVariableResolver {
 
     public static Map<String, String> resolvePathVariables(NativeWebRequest nativeWebRequest, MethodParameter methodParameter) {
-        Map<String, String> pathVariables = (Map) nativeWebRequest.getAttribute(HandlerMapping.URI_TEMPLATE_VARIABLES_ATTRIBUTE, WebRequest.SCOPE_REQUEST);
-
-        if (nonNull(pathVariables)) {
-            return pathVariables;
-        }
-
-        return resolvePathVariables(pathPattern(methodParameter), actualWebPath(nativeWebRequest));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Map<String, String> resolvePathVariables(String pathPattern, String actualPath) {
         PathMatcher pathMatcher = new AntPathMatcher();
-
         if (pathMatcher.match(pathPattern, actualPath)) {
             return pathMatcher.extractUriTemplateVariables(pathPattern, actualPath);
         } else {
@@ -68,15 +59,12 @@ public abstract class PathVariableResolver {
 
     private static String pathPattern(MethodParameter methodParameter) {
         String pathPattern = null;
-
         Class<?> controllerClass = methodParameter.getContainingClass();
         if (controllerClass.getAnnotation(RequestMapping.class) != null) {
             RequestMapping controllerMapping = controllerClass.getAnnotation(RequestMapping.class);
             pathPattern = firstOf(controllerMapping.value(), controllerMapping.path());
         }
-
         String methodPathPattern = null;
-
         if (methodParameter.hasMethodAnnotation(RequestMapping.class)) {
             RequestMapping methodMapping = methodParameter.getMethodAnnotation(RequestMapping.class);
             methodPathPattern = firstOf(methodMapping.value(), methodMapping.path());
@@ -84,11 +72,9 @@ public abstract class PathVariableResolver {
             GetMapping methodMapping = methodParameter.getMethodAnnotation(GetMapping.class);
             methodPathPattern = firstOf(methodMapping.value(), methodMapping.path());
         }
-
         if (methodPathPattern != null) {
             pathPattern = pathPattern != null ? pathPattern + methodPathPattern : methodPathPattern;
         }
-
         if (pathPattern.isEmpty()) {
             throw new IllegalStateException("path pattern could not be resolved (searched for @RequestMapping or @GetMapping)");
         }

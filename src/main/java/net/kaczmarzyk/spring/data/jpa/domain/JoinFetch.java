@@ -17,23 +17,18 @@ package net.kaczmarzyk.spring.data.jpa.domain;
 
 import static net.kaczmarzyk.spring.data.jpa.utils.JoinPathUtils.pathToJoinContainsAlias;
 import static net.kaczmarzyk.spring.data.jpa.utils.JoinPathUtils.pathToJoinSplittedByDot;
-
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
-
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Fetch;
 import jakarta.persistence.criteria.JoinType;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
-
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.jpa.domain.Specification;
-
 import net.kaczmarzyk.spring.data.jpa.utils.QueryContext;
-
 
 /**
  * <p>Extension to specification-arg-resolver to allow fetching collections in a specification query</p>
@@ -44,112 +39,50 @@ import net.kaczmarzyk.spring.data.jpa.utils.QueryContext;
  */
 public class JoinFetch<T> implements Specification<T>, Fake {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	private QueryContext context;
+    private QueryContext context;
 
-	private List<String> pathsToFetch;
-	private String alias;
-	private JoinType joinType;
-	private boolean distinct;
+    private List<String> pathsToFetch;
 
+    private String alias;
 
-	public JoinFetch(QueryContext queryContext, String[] pathsToFetch, JoinType joinType, boolean distinct) {
-		this(queryContext, pathsToFetch, "", joinType, distinct);
-	}
+    private JoinType joinType;
 
-	public JoinFetch(QueryContext queryContext, String[] pathsToFetch, String alias, JoinType joinType, boolean distinct) {
-		this.context = queryContext;
-		this.pathsToFetch = Arrays.asList(pathsToFetch);
-		this.alias = alias;
-		this.joinType = joinType;
-		this.distinct = distinct;
+    private boolean distinct;
 
-		if (!alias.isEmpty() && pathsToFetch.length != 1) {
-			throw new IllegalArgumentException(
-					"Join fetch alias can be defined only for join fetch with a single path! " +
-					"Remove alias from the annotation or repeat @JoinFetch annotation for every path and use unique alias for each join."
-			);
-		}
-	}
+    public JoinFetch(QueryContext queryContext, String[] pathsToFetch, JoinType joinType, boolean distinct) {
+        this(queryContext, pathsToFetch, "", joinType, distinct);
+    }
 
-	@Override
-	public Predicate toPredicate(Root<T> root, CriteriaQuery<?> query, CriteriaBuilder cb) {
-		query.distinct(distinct);
-		if (!Number.class.isAssignableFrom(query.getResultType())) { // if it's not a count query, then just execute the fetch
-			if (pathsToFetch.size() == 1) {
-				String pathToFetch = pathsToFetch.get(0);
-				if (pathToJoinContainsAlias(pathToFetch)) {
-					String[] pathToJoinFetchOnSplittedByDot = pathToJoinSplittedByDot(pathToFetch);
-					String alias = pathToJoinFetchOnSplittedByDot[0];
-					String path = pathToJoinFetchOnSplittedByDot[1];
+    public JoinFetch(QueryContext queryContext, String[] pathsToFetch, String alias, JoinType joinType, boolean distinct) {
+        this.context = queryContext;
+        this.pathsToFetch = Arrays.asList(pathsToFetch);
+        this.alias = alias;
+        this.joinType = joinType;
+        this.distinct = distinct;
+        if (!alias.isEmpty() && pathsToFetch.length != 1) {
+            throw new IllegalArgumentException("Join fetch alias can be defined only for join fetch with a single path! " + "Remove alias from the annotation or repeat @JoinFetch annotation for every path and use unique alias for each join.");
+        }
+    }
 
-					Fetch<?, ?> evaluatedJoinFetchForGivenAlias = context.getEvaluatedJoinFetch(alias);
+    @Override
+    public Predicate toPredicate(Root<T> root, CriteriaQuery<?> query, CriteriaBuilder cb) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-					if(evaluatedJoinFetchForGivenAlias == null) {
-						throw new IllegalArgumentException(
-								"Join fetch definition with alias: '" + alias + "' not found! " +
-										"Make sure that join with the alias '" + alias +"' is defined before the join with path: '" + pathToFetch + "'"
-						);
-					}
+    @Override
+    public boolean equals(Object o) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-					Fetch<?,?> joinFetch = evaluatedJoinFetchForGivenAlias.fetch(path, joinType);
-					if (StringUtils.isNotBlank(this.alias)) {
-						context.putEvaluatedJoinFetch(this.alias, joinFetch);
-					}
-				} else {
-					Fetch<Object, Object> evaluated = root.fetch(pathToFetch, joinType);
-					context.putEvaluatedJoinFetch(alias, evaluated);
-				}
-			} else {
-				for (String path : pathsToFetch) {
-					root.fetch(path, joinType);
-				}
-			}
-		} else { // count query -- join fetch can be skipped unless it is used not only for fetching but for filtering as well
-			if (!alias.isEmpty()) { // assumption: presence of a non-empty alias means that join fetch is used for filtering as well
-									//  unfortunately, Hibernate disallows adding join fetches to count queries 
-									//  (or more specifcally, does not allow fetching if fetch-root is not present in the query result)
-									//  so we need to convert the join fetch into a regular join.
-									//  In case that an alias exist, but is not used, then join won't be applied (as joins are lazily evaluated by the lib)
-									//  so theoretically we could skip this if and let Join logic just work, but keeping it can hopefully reduce potential for hard-to-debug errors
-				
-				String pathToJoin = pathsToFetch.iterator().next(); // see the constructor, if alias is used, then pathsToFetch must have size 1
-				
-				Join<T> regularJoin = new Join<T>(context, pathToJoin, alias, joinType, distinct);
-				
-				return regularJoin.toPredicate(root, query, cb);				
-			}
-		}
-		return null;
-	}
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean equals(Object o) {
-		if (this == o) {
-			return true;
-		}
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
-		JoinFetch<?> joinFetch = (JoinFetch<?>) o;
-		return distinct == joinFetch.distinct &&
-				Objects.equals(context, joinFetch.context) &&
-				Objects.equals(pathsToFetch, joinFetch.pathsToFetch) &&
-				Objects.equals(alias, joinFetch.alias) &&
-				joinType == joinFetch.joinType;
-	}
-
-	@Override
-	public int hashCode() {
-		return Objects.hash(context, pathsToFetch, alias, joinType, distinct);
-	}
-
-	@Override
-	public String toString() {
-		return "JoinFetch[" +
-				"pathsToFetch=" + pathsToFetch +
-				", joinType=" + joinType +
-				']';
-	}
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

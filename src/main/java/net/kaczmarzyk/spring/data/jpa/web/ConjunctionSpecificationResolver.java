@@ -19,46 +19,30 @@ import net.kaczmarzyk.spring.data.jpa.web.annotation.Conjunction;
 import net.kaczmarzyk.spring.data.jpa.web.annotation.Or;
 import net.kaczmarzyk.spring.data.jpa.web.annotation.Spec;
 import org.springframework.data.jpa.domain.Specification;
-
 import java.lang.annotation.Annotation;
 import java.util.ArrayList;
 import java.util.List;
-
 
 /**
  * @author Tomasz Kaczmarzyk
  */
 class ConjunctionSpecificationResolver implements SpecificationResolver<Conjunction> {
 
-	private SimpleSpecificationResolver specResolver;
-	private OrSpecificationResolver orResolver;
-	
-	public ConjunctionSpecificationResolver(SimpleSpecificationResolver simpleSpecificationResolver) {
-		this.specResolver = simpleSpecificationResolver;
-		this.orResolver = new OrSpecificationResolver(simpleSpecificationResolver);
-	}
-	
-	@Override
-	public Class<? extends Annotation> getSupportedSpecificationDefinition() {
-		return Conjunction.class;
-	}
+    private SimpleSpecificationResolver specResolver;
 
-	public Specification<Object> buildSpecification(ProcessingContext context, Conjunction def) {
-		List<Specification<Object>> innerSpecs = new ArrayList<Specification<Object>>();
-		for (Or innerOrDef : def.value()) {
-			Specification<Object> innerOr = orResolver.buildSpecification(context, innerOrDef);
-			if (innerOr != null && !innerOr.equals(Specification.unrestricted())) {
-				innerSpecs.add(innerOr);
-			}
-		}
-		for (Spec innerDef : def.and()) {
-			Specification<Object> innerSpec = specResolver.buildSpecification(context, innerDef);
-			if (innerSpec != null && !innerSpec.equals(Specification.unrestricted())) {
-				innerSpecs.add(innerSpec);
-			}
-		}
+    private OrSpecificationResolver orResolver;
 
-		return innerSpecs.isEmpty() ? Specification.unrestricted() : new net.kaczmarzyk.spring.data.jpa.domain.Conjunction<>(innerSpecs);
-	}
+    public ConjunctionSpecificationResolver(SimpleSpecificationResolver simpleSpecificationResolver) {
+        this.specResolver = simpleSpecificationResolver;
+        this.orResolver = new OrSpecificationResolver(simpleSpecificationResolver);
+    }
 
+    @Override
+    public Class<? extends Annotation> getSupportedSpecificationDefinition() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Specification<Object> buildSpecification(ProcessingContext context, Conjunction def) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

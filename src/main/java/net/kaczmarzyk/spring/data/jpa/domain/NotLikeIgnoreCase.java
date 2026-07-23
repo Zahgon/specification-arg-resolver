@@ -25,7 +25,6 @@ import net.kaczmarzyk.spring.data.jpa.utils.QueryContext;
  * Filters with {@code path not like %pattern%} where-clause and ignores pattern case
  *
  * @author Kacper Leśniak (Tratif sp. z o.o.)
- *
  */
 public class NotLikeIgnoreCase<T> extends LikeIgnoreCase<T> {
 
@@ -37,19 +36,11 @@ public class NotLikeIgnoreCase<T> extends LikeIgnoreCase<T> {
 
     @Override
     public Predicate toPredicate(Root<T> root, CriteriaQuery<?> query, CriteriaBuilder builder) {
-        Predicate likeIgnoreCase = super.toPredicate(root, query, builder);
-        return builder.not(likeIgnoreCase);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "NotLikeIgnoreCase[" +
-                "argument='" + argument + '\'' +
-                ", escapeChar='" + escapeChar + '\'' +
-                ", pattern='" + pattern + '\'' +
-                ", path='" + path + '\'' +
-                ", ignoreCaseStrategy=" + ignoreCaseStrategy +
-                ", locale=" + locale +
-                ']';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

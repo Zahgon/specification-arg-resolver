@@ -20,19 +20,15 @@ import static net.kaczmarzyk.spring.data.jpa.web.annotation.MissingPathVarPolicy
 import static org.springframework.http.HttpHeaders.CONTENT_TYPE;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
 import static org.springframework.http.MediaType.parseMediaType;
-
 import java.io.IOException;
 import java.lang.annotation.Annotation;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
-
 import jakarta.servlet.http.HttpServletRequest;
-
 import net.kaczmarzyk.spring.data.jpa.web.annotation.MissingPathVarPolicy;
 import org.springframework.core.MethodParameter;
 import org.springframework.http.MediaType;
 import org.springframework.web.context.request.NativeWebRequest;
-
 import net.kaczmarzyk.spring.data.jpa.utils.BodyParams;
 import net.kaczmarzyk.spring.data.jpa.utils.IOUtils;
 import net.kaczmarzyk.spring.data.jpa.utils.JsonBodyParams;
@@ -40,7 +36,6 @@ import net.kaczmarzyk.spring.data.jpa.utils.PathVariableResolver;
 import net.kaczmarzyk.spring.data.jpa.utils.QueryContext;
 
 /**
- *
  * Provides information about Controller/method and WebRequest being processed.
  * It is a wrapper around low-level Spring classes, which provides easier access to e.g. path variables.
  *
@@ -48,86 +43,79 @@ import net.kaczmarzyk.spring.data.jpa.utils.QueryContext;
  */
 public class WebRequestProcessingContext implements ProcessingContext {
 
-	private final MethodParameter methodParameter;
-	private final NativeWebRequest webRequest;
-	private BodyParams bodyParams;
+    private final MethodParameter methodParameter;
 
-	private Map<String, String> resolvedPathVariables;
+    private final NativeWebRequest webRequest;
 
-	private QueryContext queryContext;
-	
-	public WebRequestProcessingContext(MethodParameter methodParameter, NativeWebRequest webRequest) {
-		this.methodParameter = methodParameter;
-		this.webRequest = webRequest;
-		this.queryContext = new DefaultQueryContext();
-	}
+    private BodyParams bodyParams;
 
-	@Override
-	public Class<?> getParameterType() {
-		return methodParameter.getParameterType();
-	}
+    private Map<String, String> resolvedPathVariables;
 
-	@Override
-	public Annotation[] getParameterAnnotations() {
-		return methodParameter.getParameterAnnotations();
-	}
+    private QueryContext queryContext;
 
-	@Override
-	public String[] getParameterValues(String webParamName) {
-		return webRequest.getParameterValues(webParamName);
-	}
+    public WebRequestProcessingContext(MethodParameter methodParameter, NativeWebRequest webRequest) {
+        this.methodParameter = methodParameter;
+        this.webRequest = webRequest;
+        this.queryContext = new DefaultQueryContext();
+    }
 
-	@Override
-	public QueryContext queryContext() {
-		return queryContext;
-	}
+    @Override
+    public Class<?> getParameterType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String getPathVariableValue(String pathVariableName, MissingPathVarPolicy missingPathVarPolicy) {
-		if (resolvedPathVariables == null) {
-			resolvedPathVariables = PathVariableResolver.resolvePathVariables(webRequest, methodParameter);
-		}
+    @Override
+    public Annotation[] getParameterAnnotations() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		String value = resolvedPathVariables.get(pathVariableName);
-		if (value == null && missingPathVarPolicy == EXCEPTION) {
-			throw new InvalidPathVariableRequestedException(pathVariableName);
-		}
+    @Override
+    public String[] getParameterValues(String webParamName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		return value;
-	}
+    @Override
+    public QueryContext queryContext() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public String getRequestHeaderValue(String headerKey) {
-		return webRequest.getHeader(headerKey);
-	}
+    @Override
+    public String getPathVariableValue(String pathVariableName, MissingPathVarPolicy missingPathVarPolicy) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String[] getBodyParamValues(String bodyParamName) {
-		return getBodyParams().getParamValues(bodyParamName).toArray(new String[0]);
-	}
+    public String getRequestHeaderValue(String headerKey) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private BodyParams getBodyParams() {
-		if (isNull(bodyParams)) {
-			this.bodyParams = BodyParams.empty();
-			String contentType = getRequestHeaderValue(CONTENT_TYPE);
-			if (!isNull(contentType)){
-				MediaType mediaType = parseMediaType(contentType);
-				if (APPLICATION_JSON.includes(mediaType)) {
-					this.bodyParams = JsonBodyParams.parse(getRequestBody());
-				}
-			}
-		}
-		return bodyParams;
-	}
+    @Override
+    public String[] getBodyParamValues(String bodyParamName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private String getRequestBody() {
-		try {
-			HttpServletRequest request = webRequest.getNativeRequest(HttpServletRequest.class);
-			if (request == null) {
-				throw new IllegalStateException("Request body not present");
-			}
-			return IOUtils.toString(request.getInputStream(), StandardCharsets.UTF_8);
-		} catch (IOException ex) {
-			throw new RuntimeException("Cannot read request body", ex);
-		}
-	}
+    private BodyParams getBodyParams() {
+        if (isNull(bodyParams)) {
+            this.bodyParams = BodyParams.empty();
+            String contentType = getRequestHeaderValue(CONTENT_TYPE);
+            if (!isNull(contentType)) {
+                MediaType mediaType = parseMediaType(contentType);
+                if (APPLICATION_JSON.includes(mediaType)) {
+                    this.bodyParams = JsonBodyParams.parse(getRequestBody());
+                }
+            }
+        }
+        return bodyParams;
+    }
+
+    private String getRequestBody() {
+        try {
+            HttpServletRequest request = webRequest.getNativeRequest(HttpServletRequest.class);
+            if (request == null) {
+                throw new IllegalStateException("Request body not present");
+            }
+            return IOUtils.toString(request.getInputStream(), StandardCharsets.UTF_8);
+        } catch (IOException ex) {
+            throw new RuntimeException("Cannot read request body", ex);
+        }
+    }
 }

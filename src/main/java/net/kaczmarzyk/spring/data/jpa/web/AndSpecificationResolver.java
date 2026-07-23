@@ -19,7 +19,6 @@ import net.kaczmarzyk.spring.data.jpa.domain.Conjunction;
 import net.kaczmarzyk.spring.data.jpa.web.annotation.And;
 import net.kaczmarzyk.spring.data.jpa.web.annotation.Spec;
 import org.springframework.data.jpa.domain.Specification;
-
 import java.lang.annotation.Annotation;
 import java.util.ArrayList;
 import java.util.List;
@@ -29,28 +28,19 @@ import java.util.List;
  */
 class AndSpecificationResolver implements SpecificationResolver<And> {
 
-	private SimpleSpecificationResolver specResolver;
-	
-	public AndSpecificationResolver(SimpleSpecificationResolver simpleSpecificationResolver) {
-		this.specResolver = simpleSpecificationResolver;
-	}
-	
-	@Override
-	public Class<? extends Annotation> getSupportedSpecificationDefinition() {
-		return And.class;
-	}
+    private SimpleSpecificationResolver specResolver;
 
-	@Override
-	public Specification<Object> buildSpecification(ProcessingContext context, And def) {
-		List<Specification<Object>> innerSpecs = new ArrayList<Specification<Object>>();
-		for (Spec innerDef : def.value()) {
-			Specification<Object> innerSpec = specResolver.buildSpecification(context, innerDef);
-			if (innerSpec != null && innerSpec != Specification.unrestricted()) {
-				innerSpecs.add(innerSpec);
-			}
-		}
+    public AndSpecificationResolver(SimpleSpecificationResolver simpleSpecificationResolver) {
+        this.specResolver = simpleSpecificationResolver;
+    }
 
-		return innerSpecs.isEmpty() ? Specification.unrestricted() : new Conjunction<>(innerSpecs);
-	}
+    @Override
+    public Class<? extends Annotation> getSupportedSpecificationDefinition() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public Specification<Object> buildSpecification(ProcessingContext context, And def) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

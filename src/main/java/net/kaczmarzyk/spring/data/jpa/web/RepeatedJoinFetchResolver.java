@@ -19,7 +19,6 @@ import net.kaczmarzyk.spring.data.jpa.domain.Conjunction;
 import net.kaczmarzyk.spring.data.jpa.web.annotation.JoinFetch;
 import net.kaczmarzyk.spring.data.jpa.web.annotation.RepeatedJoinFetch;
 import org.springframework.data.jpa.domain.Specification;
-
 import java.lang.annotation.Annotation;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -29,21 +28,15 @@ import java.util.Collection;
  */
 public class RepeatedJoinFetchResolver implements SpecificationResolver<RepeatedJoinFetch> {
 
-	private JoinFetchSpecificationResolver joinFetchSpecificationResolver = new JoinFetchSpecificationResolver();
+    private JoinFetchSpecificationResolver joinFetchSpecificationResolver = new JoinFetchSpecificationResolver();
 
-	@Override
-	public Class<? extends Annotation> getSupportedSpecificationDefinition() {
-		return RepeatedJoinFetch.class;
-	}
+    @Override
+    public Class<? extends Annotation> getSupportedSpecificationDefinition() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Specification<Object> buildSpecification(ProcessingContext context, RepeatedJoinFetch def) {
-		Collection<Specification<Object>> joins = new ArrayList<>();
-
-		for (JoinFetch fetchDef : def.value()) {
-			joins.add(joinFetchSpecificationResolver.buildSpecification(context, fetchDef));
-		}
-
-		return new Conjunction<>(joins);
-	}
+    @Override
+    public Specification<Object> buildSpecification(ProcessingContext context, RepeatedJoinFetch def) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -18,7 +18,6 @@ package net.kaczmarzyk.spring.data.jpa.web;
 import net.kaczmarzyk.spring.data.jpa.utils.Alias;
 import net.kaczmarzyk.spring.data.jpa.utils.QueryContext;
 import org.apache.commons.lang3.tuple.Pair;
-
 import jakarta.persistence.criteria.Fetch;
 import jakarta.persistence.criteria.Join;
 import jakarta.persistence.criteria.Root;
@@ -32,80 +31,55 @@ import java.util.function.Function;
  */
 public class DefaultQueryContext implements QueryContext {
 
-	private Map<Alias, Function<Root<?>, Join<?, ?>>> contextMap;
-	private Map<String, Fetch<?, ?>> evaluatedJoinFetch;
+    private Map<Alias, Function<Root<?>, Join<?, ?>>> contextMap;
 
-	private Map<Alias, Join<?, ?>> rootCache;
+    private Map<String, Fetch<?, ?>> evaluatedJoinFetch;
 
-	public DefaultQueryContext() {
-		this.contextMap = new HashMap<>();
-		this.evaluatedJoinFetch = new HashMap<>();
-		this.rootCache = new HashMap<>();
-	}
+    private Map<Alias, Join<?, ?>> rootCache;
 
-	@Override
-	public boolean existsJoin(String key, Root<?> root) {
-		return contextMap.containsKey(Alias.of(key, root));
-	}
+    public DefaultQueryContext() {
+        this.contextMap = new HashMap<>();
+        this.evaluatedJoinFetch = new HashMap<>();
+        this.rootCache = new HashMap<>();
+    }
 
-	@Override
-	public Join<?, ?> getEvaluated(String key, Root<?> root) {
-		Function<Root<?>, Join<?, ?>> value = contextMap.get(Alias.of(key, root));
+    @Override
+    public boolean existsJoin(String key, Root<?> root) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		if (value == null) {
-			return null;
-		}
+    @Override
+    public Join<?, ?> getEvaluated(String key, Root<?> root) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		Alias rootKey = Alias.of(key, root);
+    @Override
+    public void putLazyVal(Alias key, Function<Root<?>, Join<?, ?>> value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		if (!rootCache.containsKey(rootKey)) {
-			Join<?, ?> evaluated = value.apply(root);
-			rootCache.put(rootKey, evaluated);
-		}
-		return rootCache.get(rootKey);
-	}
+    @Override
+    public Fetch<?, ?> getEvaluatedJoinFetch(String key) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void putLazyVal(Alias key, Function<Root<?>, Join<?, ?>> value) {
-		contextMap.put(key, value);
-	}
+    @Override
+    public void putEvaluatedJoinFetch(String key, Fetch<?, ?> fetch) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Fetch<?, ?> getEvaluatedJoinFetch(String key) {
-		return this.evaluatedJoinFetch.get(key);
-	}
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void putEvaluatedJoinFetch(String key, Fetch<?, ?> fetch) {
-		this.evaluatedJoinFetch.put(key, fetch);
-	}
+    @Override
+    public boolean equals(Object o) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int hashCode() {
-		int result = contextMap.hashCode();
-		result = 31 * result + evaluatedJoinFetch.hashCode();
-		result = 31 * result + rootCache.hashCode();
-		return result;
-	}
-
-	@Override
-	public boolean equals(Object o) {
-		if (this == o) {
-			return true;
-		}
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
-		DefaultQueryContext that = (DefaultQueryContext) o;
-		return Objects.equals(contextMap, that.contextMap) &&
-				Objects.equals(evaluatedJoinFetch, that.evaluatedJoinFetch) &&
-				Objects.equals(rootCache, that.rootCache);
-	}
-
-	@Override
-	public String toString() {
-		return "DefaultQueryContext[" +
-				"contextMap=" + contextMap +
-				']';
-	}
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

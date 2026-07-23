@@ -21,10 +21,8 @@ import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import net.kaczmarzyk.spring.data.jpa.utils.Converter;
 import net.kaczmarzyk.spring.data.jpa.utils.QueryContext;
-
 import java.util.Arrays;
 import java.util.Objects;
-
 
 /**
  * <p>Negation of {@link net.kaczmarzyk.spring.data.jpa.domain.InIgnoreCase InIgnoreCase}.</p>
@@ -50,28 +48,11 @@ public class NotInIgnoreCase<T> extends InIgnoreCase<T> implements IgnoreCaseStr
 
     @Override
     public Predicate toPredicate(Root<T> root, CriteriaQuery<?> query, CriteriaBuilder cb) {
-        var inIgnoreCasePredicate = super.toPredicate(root, query, cb);
-        if (inIgnoreCasePredicate != null) {
-            return inIgnoreCasePredicate.not();
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        if (!super.equals(o)) {
-            return false;
-        }
-        NotInIgnoreCase<?> other = (NotInIgnoreCase<?>) o;
-        return Arrays.equals(allowedValues, other.allowedValues) &&
-                Objects.equals(converter, other.converter) &&
-                Objects.equals(ignoreCaseStrategy, other.ignoreCaseStrategy) &&
-                Objects.equals(locale, other.locale);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

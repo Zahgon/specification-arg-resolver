@@ -17,7 +17,6 @@ package net.kaczmarzyk.spring.data.jpa.domain;
 
 import net.kaczmarzyk.spring.data.jpa.utils.Converter;
 import net.kaczmarzyk.spring.data.jpa.utils.QueryContext;
-
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Predicate;
@@ -31,56 +30,41 @@ import java.util.Objects;
  * <p>Supports multiple field types: strings, numbers, booleans, enums, dates.</p>
  *
  * @author Mateusz Fedkowicz
- **/
+ */
 public class NotEqual<T> extends PathSpecification<T> {
 
-	private static final long serialVersionUID = 1L;
-	
-	protected String expectedValue;
-	private Converter converter;
+    private static final long serialVersionUID = 1L;
 
-	public NotEqual(QueryContext queryContext, String path, String[] httpParamValues, Converter converter) {
-		super(queryContext, path);
-		if (httpParamValues == null || httpParamValues.length != 1) {
-			throw new IllegalArgumentException("Invalid size of 'httpParamValues' array, Expected 1 but was " + Arrays.toString(httpParamValues));
-		}
-		this.expectedValue = httpParamValues[0];
-		this.converter = converter;
-	}
+    protected String expectedValue;
 
-	@Override
-	public Predicate toPredicate(Root<T> root, CriteriaQuery<?> query, CriteriaBuilder cb) {
-		Class<?> typeOnPath = path(root).getJavaType();
-		return cb.notEqual(path(root), converter.convert(expectedValue, typeOnPath));
-	}
+    private Converter converter;
 
-	@Override
-	public boolean equals(Object o) {
-		if (this == o) {
-			return true;
-		}
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
-		if (!super.equals(o)) {
-			return false;
-		}
-		NotEqual<?> notEqual = (NotEqual<?>) o;
-		return Objects.equals(expectedValue, notEqual.expectedValue) &&
-				Objects.equals(converter, notEqual.converter);
-	}
+    public NotEqual(QueryContext queryContext, String path, String[] httpParamValues, Converter converter) {
+        super(queryContext, path);
+        if (httpParamValues == null || httpParamValues.length != 1) {
+            throw new IllegalArgumentException("Invalid size of 'httpParamValues' array, Expected 1 but was " + Arrays.toString(httpParamValues));
+        }
+        this.expectedValue = httpParamValues[0];
+        this.converter = converter;
+    }
 
-	@Override
-	public int hashCode() {
-		return Objects.hash(super.hashCode(), expectedValue, converter);
-	}
+    @Override
+    public Predicate toPredicate(Root<T> root, CriteriaQuery<?> query, CriteriaBuilder cb) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		return "NotEqual[" +
-				"expectedValue='" + expectedValue + '\'' +
-				", converter=" + converter +
-				", path='" + path + '\'' +
-				']';
-	}
+    @Override
+    public boolean equals(Object o) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

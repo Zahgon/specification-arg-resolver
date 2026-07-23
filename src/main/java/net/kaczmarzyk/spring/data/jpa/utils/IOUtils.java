@@ -26,12 +26,10 @@ import java.util.stream.Collectors;
  */
 public final class IOUtils {
 
-    private IOUtils() {}
+    private IOUtils() {
+    }
 
     public static String toString(InputStream inputStream, Charset charset) {
-        return new BufferedReader(
-            new InputStreamReader(inputStream, charset))
-            .lines()
-            .collect(Collectors.joining("\n"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

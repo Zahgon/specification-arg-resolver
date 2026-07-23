@@ -19,7 +19,6 @@ import static java.util.Arrays.asList;
 import static java.util.Arrays.stream;
 import static java.util.Collections.singletonList;
 import static java.util.stream.Collectors.toList;
-
 import java.lang.annotation.Annotation;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -28,7 +27,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
-
 import net.kaczmarzyk.spring.data.jpa.web.annotation.And;
 import net.kaczmarzyk.spring.data.jpa.web.annotation.Conjunction;
 import net.kaczmarzyk.spring.data.jpa.web.annotation.Disjunction;
@@ -40,57 +38,40 @@ import net.kaczmarzyk.spring.data.jpa.web.annotation.Spec;
  */
 public final class SpecExtractorUtil {
 
-	private static final Map<Class<?>, Function<Annotation, List<Spec>>> NESTED_SPEC_ANNOTATION_EXTRACTORS = new HashMap<>();
+    private static final Map<Class<?>, Function<Annotation, List<Spec>>> NESTED_SPEC_ANNOTATION_EXTRACTORS = new HashMap<>();
 
-	static {
-		NESTED_SPEC_ANNOTATION_EXTRACTORS.put(Spec.class, annotation -> singletonList((Spec) annotation));
-		NESTED_SPEC_ANNOTATION_EXTRACTORS.put(And.class, annotation -> extractSpecsFromAnd((And) annotation));
-		NESTED_SPEC_ANNOTATION_EXTRACTORS.put(Or.class, annotation -> extractSpecsFromOr((Or) annotation));
-		NESTED_SPEC_ANNOTATION_EXTRACTORS.put(Conjunction.class, annotation -> extractSpecsFromConjunction((Conjunction) annotation));
-		NESTED_SPEC_ANNOTATION_EXTRACTORS.put(Disjunction.class, annotation -> extractSpecsFromDisjunction((Disjunction) annotation));
-	}
+    static {
+        NESTED_SPEC_ANNOTATION_EXTRACTORS.put(Spec.class, annotation -> singletonList((Spec) annotation));
+        NESTED_SPEC_ANNOTATION_EXTRACTORS.put(And.class, annotation -> extractSpecsFromAnd((And) annotation));
+        NESTED_SPEC_ANNOTATION_EXTRACTORS.put(Or.class, annotation -> extractSpecsFromOr((Or) annotation));
+        NESTED_SPEC_ANNOTATION_EXTRACTORS.put(Conjunction.class, annotation -> extractSpecsFromConjunction((Conjunction) annotation));
+        NESTED_SPEC_ANNOTATION_EXTRACTORS.put(Disjunction.class, annotation -> extractSpecsFromDisjunction((Disjunction) annotation));
+    }
 
-	private SpecExtractorUtil() {
+    private SpecExtractorUtil() {
+    }
 
-	}
+    public static List<Spec> extractNestedSpecificationsFromAnnotations(List<Annotation> annotations) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static List<Spec> extractNestedSpecificationsFromAnnotations(List<Annotation> annotations) {
+    private static List<Spec> extractSpecsFromOr(Or or) {
+        return asList(or.value());
+    }
 
-		return annotations.stream()
-			.filter(annotation -> NESTED_SPEC_ANNOTATION_EXTRACTORS.containsKey(annotation.annotationType()))
-			.map(annotation -> NESTED_SPEC_ANNOTATION_EXTRACTORS.get(annotation.annotationType())
-				.apply(annotation))
-			.flatMap(Collection::stream)
-			.collect(toList());
-	}
+    private static List<Spec> extractSpecsFromAnd(And and) {
+        return asList(and.value());
+    }
 
-	private static List<Spec> extractSpecsFromOr(Or or) {
-		return asList(or.value());
-	}
+    private static List<Spec> extractSpecsFromConjunction(Conjunction conjunction) {
+        List<Spec> conjunctionSpecs = new ArrayList<>(asList(conjunction.and()));
+        stream(conjunction.value()).map(Or::value).flatMap(Arrays::stream).forEach(conjunctionSpecs::add);
+        return conjunctionSpecs;
+    }
 
-	private static List<Spec> extractSpecsFromAnd(And and) {
-		return asList(and.value());
-	}
-
-	private static List<Spec> extractSpecsFromConjunction(Conjunction conjunction) {
-		List<Spec> conjunctionSpecs = new ArrayList<>(asList(conjunction.and()));
-
-		stream(conjunction.value())
-			.map(Or::value)
-			.flatMap(Arrays::stream)
-			.forEach(conjunctionSpecs::add);
-
-		return conjunctionSpecs;
-	}
-
-	private static List<Spec> extractSpecsFromDisjunction(Disjunction conjunction) {
-		List<Spec> disjunctionSpecs = new ArrayList<>(asList(conjunction.or()));
-
-		stream(conjunction.value())
-			.map(And::value)
-			.flatMap(Arrays::stream)
-			.forEach(disjunctionSpecs::add);
-
-		return disjunctionSpecs;
-	}
+    private static List<Spec> extractSpecsFromDisjunction(Disjunction conjunction) {
+        List<Spec> disjunctionSpecs = new ArrayList<>(asList(conjunction.or()));
+        stream(conjunction.value()).map(And::value).flatMap(Arrays::stream).forEach(disjunctionSpecs::add);
+        return disjunctionSpecs;
+    }
 }

@@ -21,7 +21,6 @@ import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import net.kaczmarzyk.spring.data.jpa.utils.Converter;
 import net.kaczmarzyk.spring.data.jpa.utils.QueryContext;
-
 import java.util.Arrays;
 import java.util.Objects;
 
@@ -33,6 +32,7 @@ import java.util.Objects;
 public class IsNotMember<T> extends PathSpecification<T> {
 
     private String unwantedMember;
+
     private Converter converter;
 
     public IsNotMember(QueryContext queryContext, String path, String[] httpParamValues, Converter converter) {
@@ -46,38 +46,21 @@ public class IsNotMember<T> extends PathSpecification<T> {
 
     @Override
     public Predicate toPredicate(Root<T> root, CriteriaQuery<?> query, CriteriaBuilder criteriaBuilder) {
-        Class<?> typeOnPath = path(root).getModel().getBindableJavaType();
-        Object convertedUnwantedMember = converter.convert(unwantedMember, typeOnPath);
-        return criteriaBuilder.isNotMember(convertedUnwantedMember, path(root));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        if (!super.equals(o)) {
-            return false;
-        }
-        IsNotMember<?> isNotMember = (IsNotMember<?>) o;
-        return Objects.equals(unwantedMember, isNotMember.unwantedMember) &&
-                Objects.equals(converter, isNotMember.converter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), unwantedMember, converter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "IsNotMember[" +
-                "unwantedMember='" + unwantedMember + '\'' +
-                ", converter=" + converter +
-                ", path='" + path + '\'' +
-                ']';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -19,25 +19,19 @@ import java.util.Collection;
 import java.util.HashSet;
 
 /**
- *
  * @author Tomasz Kaczmarzyk
  */
 public abstract class TypeUtil {
 
-	public static Collection<Class<?>> interfaceTree(Class<?> iface) {
-		if (!iface.isInterface()) {
-			throw new IllegalArgumentException(iface + " is not an interface!");
-		}
-		return interfaceTree(iface, new HashSet<Class<?>>());
-	}
-	
-	private static Collection<Class<?>> interfaceTree(Class<?> iface, Collection<Class<?>> accumulator) {
-		accumulator.add(iface);
-		
-		for (Class<?> parentIface : iface.getInterfaces()) {
-			accumulator.addAll(interfaceTree(parentIface));
-		}
-		
-		return accumulator;
-	}
+    public static Collection<Class<?>> interfaceTree(Class<?> iface) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private static Collection<Class<?>> interfaceTree(Class<?> iface, Collection<Class<?>> accumulator) {
+        accumulator.add(iface);
+        for (Class<?> parentIface : iface.getInterfaces()) {
+            accumulator.addAll(interfaceTree(parentIface));
+        }
+        return accumulator;
+    }
 }

@@ -34,6 +34,7 @@ import org.springframework.aot.hint.RuntimeHintsRegistrar;
 public abstract class SpecificationArgumentResolverProxyHintRegistrar implements RuntimeHintsRegistrar {
 
     public static final String SPECIFICATIONS_PACKAGE_NAME = "net.kaczmarzyk.spring.data.jpa";
+
     private final String[] acceptPackages;
 
     /**
@@ -45,22 +46,10 @@ public abstract class SpecificationArgumentResolverProxyHintRegistrar implements
 
     @Override
     public void registerHints(RuntimeHints hints, ClassLoader classLoader) {
-        new ClassGraph()
-                .enableClassInfo()
-                .enableAnnotationInfo()
-                .acceptPackages(acceptPackages)
-                .scan()
-                .getAllInterfaces()
-                .stream()
-                .filter(this::hasSarAnnotations)
-                .forEach(classWithSarAnnotation -> {
-                    hints.proxies().registerJdkProxy(classWithSarAnnotation.loadClass());
-                });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean hasSarAnnotations(ClassInfo potentialSpecificationInterface) {
-        return potentialSpecificationInterface.getAnnotationInfo().stream()
-                .anyMatch(annotation -> annotation.getClassInfo().getName().startsWith(SPECIFICATIONS_PACKAGE_NAME));
+        return potentialSpecificationInterface.getAnnotationInfo().stream().anyMatch(annotation -> annotation.getClassInfo().getName().startsWith(SPECIFICATIONS_PACKAGE_NAME));
     }
-
 }

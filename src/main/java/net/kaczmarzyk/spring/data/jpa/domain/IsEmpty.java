@@ -16,12 +16,10 @@
 package net.kaczmarzyk.spring.data.jpa.domain;
 
 import net.kaczmarzyk.spring.data.jpa.utils.QueryContext;
-
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
-
 
 /**
  * <p>Filters with "is empty" where-clause for collections (e.g. {@code where customer.orders is empty}).</p>
@@ -40,13 +38,11 @@ public class IsEmpty<T> extends PathSpecification<T> implements WithoutTypeConve
 
     @Override
     public Predicate toPredicate(Root<T> root, CriteriaQuery<?> query, CriteriaBuilder criteriaBuilder) {
-        return criteriaBuilder.isEmpty(path(root));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "IsEmpty[" +
-                "path='" + path + '\'' +
-                ']';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

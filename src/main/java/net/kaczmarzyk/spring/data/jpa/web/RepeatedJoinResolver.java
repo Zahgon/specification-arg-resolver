@@ -19,7 +19,6 @@ import net.kaczmarzyk.spring.data.jpa.domain.Conjunction;
 import net.kaczmarzyk.spring.data.jpa.web.annotation.Join;
 import net.kaczmarzyk.spring.data.jpa.web.annotation.RepeatedJoin;
 import org.springframework.data.jpa.domain.Specification;
-
 import java.lang.annotation.Annotation;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -29,21 +28,15 @@ import java.util.Collection;
  */
 public class RepeatedJoinResolver implements SpecificationResolver<RepeatedJoin> {
 
-	private JoinSpecificationResolver joinSpecificationResolver = new JoinSpecificationResolver();
+    private JoinSpecificationResolver joinSpecificationResolver = new JoinSpecificationResolver();
 
-	@Override
-	public Class<? extends Annotation> getSupportedSpecificationDefinition() {
-		return RepeatedJoin.class;
-	}
+    @Override
+    public Class<? extends Annotation> getSupportedSpecificationDefinition() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Specification<Object> buildSpecification(ProcessingContext context, RepeatedJoin def) {
-		Collection<Specification<Object>> joins = new ArrayList<>();
-
-		for (Join joinDef : def.value()) {
-			joins.add(joinSpecificationResolver.buildSpecification(context, joinDef));
-		}
-
-		return new Conjunction<>(joins);
-	}
+    @Override
+    public Specification<Object> buildSpecification(ProcessingContext context, RepeatedJoin def) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

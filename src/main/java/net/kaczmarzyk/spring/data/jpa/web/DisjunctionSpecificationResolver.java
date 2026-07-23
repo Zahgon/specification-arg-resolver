@@ -19,46 +19,30 @@ import net.kaczmarzyk.spring.data.jpa.web.annotation.And;
 import net.kaczmarzyk.spring.data.jpa.web.annotation.Disjunction;
 import net.kaczmarzyk.spring.data.jpa.web.annotation.Spec;
 import org.springframework.data.jpa.domain.Specification;
-
 import java.lang.annotation.Annotation;
 import java.util.ArrayList;
 import java.util.List;
-
 
 /**
  * @author Tomasz Kaczmarzyk
  */
 class DisjunctionSpecificationResolver implements SpecificationResolver<Disjunction> {
 
-	private SimpleSpecificationResolver specResolver;
-	private AndSpecificationResolver andResolver;
-	
-	public DisjunctionSpecificationResolver(SimpleSpecificationResolver simpleSpecificationResolver) {
-		this.specResolver = simpleSpecificationResolver;
-		this.andResolver = new AndSpecificationResolver(simpleSpecificationResolver);
-	}
-	
-	@Override
-	public Class<? extends Annotation> getSupportedSpecificationDefinition() {
-		return Disjunction.class;
-	}
+    private SimpleSpecificationResolver specResolver;
 
-	public Specification<Object> buildSpecification(ProcessingContext context, Disjunction def) {
-		List<Specification<Object>> innerSpecs = new ArrayList<Specification<Object>>();
-		for (And innerAndDef : def.value()) {
-			Specification<Object> innerAnd = andResolver.buildSpecification(context, innerAndDef);
-			if (innerAnd != null && !innerAnd.equals(Specification.unrestricted())) {
-				innerSpecs.add(innerAnd);
-			}
-		}
-		for (Spec innerDef : def.or()) {
-			Specification<Object> innerSpec = specResolver.buildSpecification(context, innerDef);
-			if (innerSpec != null && !innerSpec.equals(Specification.unrestricted())) {
-				innerSpecs.add(innerSpec);
-			}
-		}
+    private AndSpecificationResolver andResolver;
 
-		return innerSpecs.isEmpty() ? null : new net.kaczmarzyk.spring.data.jpa.domain.Disjunction<>(innerSpecs);
-	}
+    public DisjunctionSpecificationResolver(SimpleSpecificationResolver simpleSpecificationResolver) {
+        this.specResolver = simpleSpecificationResolver;
+        this.andResolver = new AndSpecificationResolver(simpleSpecificationResolver);
+    }
 
+    @Override
+    public Class<? extends Annotation> getSupportedSpecificationDefinition() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Specification<Object> buildSpecification(ProcessingContext context, Disjunction def) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

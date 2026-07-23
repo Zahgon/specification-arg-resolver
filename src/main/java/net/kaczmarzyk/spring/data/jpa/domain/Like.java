@@ -18,21 +18,22 @@ package net.kaczmarzyk.spring.data.jpa.domain;
 import jakarta.persistence.criteria.*;
 import net.kaczmarzyk.spring.data.jpa.utils.CharEscaper;
 import net.kaczmarzyk.spring.data.jpa.utils.QueryContext;
-
 import java.util.Arrays;
 import java.util.Objects;
 
 /**
  * Filters with {@code path like %pattern%} where-clause.
- * 
+ *
  * @author Tomasz Kaczmarzyk
  */
 public class Like<T> extends PathSpecification<T> implements WithoutTypeConversion, CharEscapeAware {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
     protected String argument;
+
     protected Character escapeChar;
+
     protected String pattern;
 
     public Like(QueryContext queryContext, String path, String... args) {
@@ -46,55 +47,31 @@ public class Like<T> extends PathSpecification<T> implements WithoutTypeConversi
     }
 
     protected String resolvePattern(String argument, CharEscaper charEscaper) {
-        return "%" + charEscaper.escape(argument) + "%";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void applyCharEscaper(CharEscaper charEscaper) {
-        this.escapeChar = charEscaper.getEscapeChar();
-        this.pattern = resolvePattern(argument, charEscaper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Predicate toPredicate(Root<T> root, CriteriaQuery<?> query, CriteriaBuilder builder) {
-        Expression<Character> escapeLiteral = escapeChar != null ? builder.literal(escapeChar) : null;
-        return builder.like(this.<String>path(root), pattern, escapeLiteral);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        final int prime = 31;
-        int result = super.hashCode();
-        result = prime * result + ((argument == null) ? 0 : argument.hashCode());
-        result = prime * result + ((escapeChar == null) ? 0 : escapeChar.hashCode());
-        result = prime * result + ((pattern == null) ? 0 : pattern.hashCode());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        if (!super.equals(o)) {
-            return false;
-        }
-        Like<?> like = (Like<?>) o;
-        return Objects.equals(argument, like.argument)
-                && Objects.equals(escapeChar, like.escapeChar)
-                && Objects.equals(pattern, like.pattern);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "Like[" +
-                "argument='" + argument + '\'' +
-                ", escapeChar='" + escapeChar + '\'' +
-                ", pattern='" + pattern + '\'' +
-                ", path='" + path + '\'' +
-                ']';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

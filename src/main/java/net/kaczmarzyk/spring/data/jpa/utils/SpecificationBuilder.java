@@ -20,7 +20,6 @@ import net.kaczmarzyk.spring.data.jpa.web.ProcessingContext;
 import net.kaczmarzyk.spring.data.jpa.web.SpecificationFactory;
 import net.kaczmarzyk.spring.data.jpa.web.StandaloneProcessingContext;
 import org.springframework.data.jpa.domain.Specification;
-
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -33,78 +32,70 @@ import java.util.Map;
  * <li> {@code pathVars = <args> => withPathVar(<argName>, <value>)}, single pathVar argument can provide single value </li>
  * <li> {@code headers = <args> => withHeader(<argName>, <value>)}, single header argument can provide single value </li>
  * </ul>
- * 
+ *
  * @author Jakub Radlica
  * @author Kacper Leśniak (Tratif sp. z o.o.)
  */
 public final class SpecificationBuilder<T extends Specification> {
 
-	private SpecificationFactory specificationFactory;
+    private SpecificationFactory specificationFactory;
 
-	private Class<T> specInterface;
+    private Class<T> specInterface;
 
-	private Map<String, String[]> fallbackSpecificationParamValues = new HashMap<>();
-	private Map<String, String> pathVars = new HashMap<>();
-	private Map<String, String[]> params = new HashMap<>();
-	private Map<String, String> headers = new HashMap<>();
-	private Map<String, String[]> bodyParams = new HashMap<>();
+    private Map<String, String[]> fallbackSpecificationParamValues = new HashMap<>();
 
-	private SpecificationBuilder(Class<T> specInterface) {
-		this(specInterface, Locale.getDefault(), CharEscaper.DISABLED);
-	}
-	
-	private SpecificationBuilder(Class<T> specInterface, Locale defaultLocale, CharEscaper charEscaper) {
-		this.specInterface = specInterface;
-		// Use DATABASE_UPPER as default strategy for standalone usage
-		this.specificationFactory = new SpecificationFactory(null, null, defaultLocale, IgnoreCaseStrategy.DATABASE_UPPER, charEscaper);
-	}
+    private Map<String, String> pathVars = new HashMap<>();
 
-	public static <T extends Specification<?>> SpecificationBuilder<T> specification(Class<T> specInterface) {
-		return new SpecificationBuilder<T>(specInterface);
-	}
+    private Map<String, String[]> params = new HashMap<>();
 
-	public SpecificationBuilder<T> withSpecificationFactory(SpecificationFactory specificationFactory) {
-		this.specificationFactory = specificationFactory;
-		return this;
-	}
+    private Map<String, String> headers = new HashMap<>();
 
-	/**
-	 * The direct methods for params/headers/pathVars should be used in most common scenarios in order to avoid
-	 * hard-to-debug errors. Use this method only if you really understand how it works.
-	 */
-	@SuppressWarnings("unckecked")
-	public SpecificationBuilder<T> withArg(String arg, String... values) {
-		this.fallbackSpecificationParamValues.put(arg, values);
-		return this;
-	}
+    private Map<String, String[]> bodyParams = new HashMap<>();
 
-	public SpecificationBuilder<T> withParam(String param, String... values) {
-		this.params.put(param, values);
-		return this;
-	}
+    private SpecificationBuilder(Class<T> specInterface) {
+        this(specInterface, Locale.getDefault(), CharEscaper.DISABLED);
+    }
 
-	public SpecificationBuilder<T> withPathVar(String pathVar, String value) {
-		this.pathVars.put(pathVar, value);
-		return this;
-	}
+    private SpecificationBuilder(Class<T> specInterface, Locale defaultLocale, CharEscaper charEscaper) {
+        this.specInterface = specInterface;
+        // Use DATABASE_UPPER as default strategy for standalone usage
+        this.specificationFactory = new SpecificationFactory(null, null, defaultLocale, IgnoreCaseStrategy.DATABASE_UPPER, charEscaper);
+    }
 
-	public SpecificationBuilder<T> withHeader(String header, String value) {
-		this.headers.put(header, value);
-		return this;
-	}
+    public static <T extends Specification<?>> SpecificationBuilder<T> specification(Class<T> specInterface) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public SpecificationBuilder<T> withJsonBodyParam(String jsonPath, String... values) {
-		this.bodyParams.put(jsonPath, values);
-		return this;
-	}
+    public SpecificationBuilder<T> withSpecificationFactory(SpecificationFactory specificationFactory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public T build() {
-		ProcessingContext context = createContext();
-		return (T) specificationFactory.createSpecificationDependingOn(context);
-	}
+    @SuppressWarnings("unckecked")
+    public SpecificationBuilder<T> withArg(String arg, String... values) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private ProcessingContext createContext() {
-		return new StandaloneProcessingContext(specInterface, fallbackSpecificationParamValues, pathVars, params, headers, bodyParams);
-	}
+    public SpecificationBuilder<T> withParam(String param, String... values) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public SpecificationBuilder<T> withPathVar(String pathVar, String value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public SpecificationBuilder<T> withHeader(String header, String value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public SpecificationBuilder<T> withJsonBodyParam(String jsonPath, String... values) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public T build() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private ProcessingContext createContext() {
+        return new StandaloneProcessingContext(specInterface, fallbackSpecificationParamValues, pathVars, params, headers, bodyParams);
+    }
 }

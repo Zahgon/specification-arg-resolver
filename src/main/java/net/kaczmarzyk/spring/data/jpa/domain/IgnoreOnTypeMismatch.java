@@ -33,7 +33,6 @@ import org.springframework.data.jpa.domain.Specification;
  * </p>
  *
  * @see OnTypeMismatch
- *
  */
 public class IgnoreOnTypeMismatch<T> extends EmptyResultOnTypeMismatch<T> {
 
@@ -45,45 +44,21 @@ public class IgnoreOnTypeMismatch<T> extends EmptyResultOnTypeMismatch<T> {
 
     @Override
     public Predicate toPredicate(Root<T> root, CriteriaQuery<?> query, CriteriaBuilder cb) {
-        try {
-            return getWrappedSpec().toPredicate(root, query, cb);
-        } catch (IllegalArgumentException e) {
-            return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "IgnoreOnTypeMismatch [wrappedSpec=" + getWrappedSpec() + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        result = prime * result + ((getWrappedSpec() == null) ? 0 : getWrappedSpec().hashCode());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-        	return true;
-        }
-        if (obj == null) {
-        	return false;
-        }
-        if (getClass() != obj.getClass()) {
-        	return false;
-        }
-        IgnoreOnTypeMismatch other = (IgnoreOnTypeMismatch) obj;
-        if (getWrappedSpec() == null) {
-            if (other.getWrappedSpec() != null) {
-            	return false;
-            }
-        } else if (!getWrappedSpec().equals(other.getWrappedSpec())) {
-        	return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

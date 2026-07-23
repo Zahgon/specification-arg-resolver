@@ -17,91 +17,60 @@ package net.kaczmarzyk.spring.data.jpa.domain;
 
 import jakarta.persistence.criteria.Path;
 import jakarta.persistence.criteria.Root;
-
 import org.springframework.data.jpa.domain.Specification;
-
 import net.kaczmarzyk.spring.data.jpa.utils.QueryContext;
-
 import java.util.Objects;
-
 
 /**
  * Base class for {@link Specification} types supported by this library out of the box.
- * 
+ *
  * @author Tomasz Kaczmarzyk
  */
 public abstract class PathSpecification<T> implements Specification<T> {
-    
-	private static final long serialVersionUID = 1L;
-	
-	protected String path;
+
+    private static final long serialVersionUID = 1L;
+
+    protected String path;
+
     private QueryContext queryContext;
-    
 
     public PathSpecification(QueryContext queryContext, String path) {
-    	this.queryContext = queryContext;
+        this.queryContext = queryContext;
         this.path = path;
     }
 
     @SuppressWarnings("unchecked")
     protected <F> Path<F> path(Root<T> root) {
-        Path<?> expr = null;
-        for (String field : path.split("\\.")) {
-            if (expr == null) {
-            	if (queryContext != null && getEvaluatedPath(field, root) != null) {
-            		expr = (Path<T>) getEvaluatedPath(field, root);
-            	} else {
-            		expr = root.get(field);
-            	}
-            } else {
-                expr = expr.get(field);
-            }
-        }
-        return (Path<F>) expr;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-	private Path<T> getEvaluatedPath(String field, Root<T> root) {
-		Path<T> evaluated = (Path<T>) queryContext.getEvaluated(field, root);
+    private Path<T> getEvaluatedPath(String field, Root<T> root) {
+        Path<T> evaluated = (Path<T>) queryContext.getEvaluated(field, root);
+        /**
+         * When evaluated variable has null value, it means that 'field' variable contain value of some join alias.
+         * In such situation, the evaluated path should be fetched from "evaluated join fetch context".
+         *
+         * Example spec:
+         *     @JoinFetch(paths = "orders", alias = "o")
+         *     @Spec(path = "o.itemName", params = "itemName", spec = Equal.class)
+         *     interface CustomersWithOrderedItemSpecification { }
+         *
+         * When @Spec(path="o.itemName") will be processed, there will be no evaluated path under path "o" in evaluated context,
+         * it will be in the evaluated "join fetch context".
+         */
+        if (evaluated == null) {
+            return (Path<T>) queryContext.getEvaluatedJoinFetch(field);
+        }
+        return evaluated;
+    }
 
-		/**
-		 * When evaluated variable has null value, it means that 'field' variable contain value of some join alias.
-		 * In such situation, the evaluated path should be fetched from "evaluated join fetch context".
-		 *
-		 * Example spec:
-		 *     @JoinFetch(paths = "orders", alias = "o")
-		 *     @Spec(path = "o.itemName", params = "itemName", spec = Equal.class)
-		 *     interface CustomersWithOrderedItemSpecification { }
-		 *
-		 * When @Spec(path="o.itemName") will be processed, there will be no evaluated path under path "o" in evaluated context,
-		 * it will be in the evaluated "join fetch context".
- 		 */
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		if(evaluated == null) {
-			return (Path<T>) queryContext.getEvaluatedJoinFetch(field);
-		}
-
-		return evaluated;
-	}
-
-	@Override
-	public int hashCode() {
-		final int prime = 31;
-		int result = 1;
-		result = prime * result + ((path == null) ? 0 : path.hashCode());
-		result = prime * result + ((queryContext == null) ? 0 : queryContext.hashCode());
-		return result;
-	}
-
-	@Override
-	public boolean equals(Object o) {
-		if (this == o) {
-			return true;
-		}
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
-		PathSpecification<?> that = (PathSpecification<?>) o;
-		return Objects.equals(path, that.path) &&
-				Objects.equals(queryContext, that.queryContext);
-	}
+    @Override
+    public boolean equals(Object o) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

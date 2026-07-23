@@ -37,6 +37,7 @@ public class True<T> extends PathSpecification<T> {
     private static final long serialVersionUID = 1L;
 
     protected String expectedValue;
+
     private Converter converter;
 
     public True(QueryContext queryContext, String path, String[] httpParamValues, Converter converter) {
@@ -50,40 +51,21 @@ public class True<T> extends PathSpecification<T> {
 
     @Override
     public Predicate toPredicate(Root<T> root, CriteriaQuery<?> query, CriteriaBuilder criteriaBuilder) {
-        if (converter.convert(expectedValue, Boolean.class)) {
-            return criteriaBuilder.isTrue(path(root));
-        } else {
-            return criteriaBuilder.isFalse(path(root));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        if (!super.equals(o)) {
-            return false;
-        }
-        True<?> aTrue = (True<?>) o;
-        return Objects.equals(expectedValue, aTrue.expectedValue) &&
-                Objects.equals(converter, aTrue.converter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), expectedValue, converter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "True[" +
-                "expectedValue='" + expectedValue + '\'' +
-                ", converter=" + converter +
-                ", path='" + path + '\'' +
-                ']';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

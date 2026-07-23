@@ -20,21 +20,21 @@ import net.kaczmarzyk.spring.data.jpa.utils.QueryContext;
 
 /**
  * parameter bound with appended %: {@code args[0] + "%"}
- * 
+ *
  * @author Matt S.Y. Ho
  *
  * @param <T>
  */
 public class StartingWith<T> extends Like<T> {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	public StartingWith(QueryContext queryCtx, String path, String... args) {
-		super(queryCtx, path, args);
-	}
+    public StartingWith(QueryContext queryCtx, String path, String... args) {
+        super(queryCtx, path, args);
+    }
 
-	@Override
-	protected String resolvePattern(String argument, CharEscaper charEscaper) {
-		return charEscaper.escape(argument) + "%";
-	}
+    @Override
+    protected String resolvePattern(String argument, CharEscaper charEscaper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -15,22 +15,21 @@
  */
 package net.kaczmarzyk.spring.data.jpa.web;
 
-
 /**
  * @author Tomasz Kaczmarzyk
  */
 public class InvalidPathVariableRequestedException extends IllegalStateException {
 
-	private static final long serialVersionUID = 1L;
-	
-	private String pathVarName;
-	
-	public InvalidPathVariableRequestedException(String pathVarName) {
-		this.pathVarName = pathVarName;
-	}
+    private static final long serialVersionUID = 1L;
 
-	@Override
-	public String getMessage() {
-		return "Requested path variable {" + pathVarName + "} is not present in Controller request mapping annotations";
-	}
+    private String pathVarName;
+
+    public InvalidPathVariableRequestedException(String pathVarName) {
+        this.pathVarName = pathVarName;
+    }
+
+    @Override
+    public String getMessage() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }
